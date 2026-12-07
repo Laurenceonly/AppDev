@@ -1,6 +1,7 @@
 node_modules/
 .npm-cache/
 .next/
+.playwright-cli/
 .vercel/
 .env*
 !.env.example

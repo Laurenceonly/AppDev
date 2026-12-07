@@ -1,0 +1,25 @@
+export const leaveTypes = ['Vacation', 'Sick', 'Personal', 'Other'] as const;
+export const leaveStatuses = ['pending', 'approved', 'declined'] as const;
+
+export type LeaveStatus = (typeof leaveStatuses)[number];
+export type LeaveRequest = {
+  id: string;
+  employee_id: string;
+  leave_type: string;
+  start_date: string;
+  end_date: string;
+  reason: string;
+  status: LeaveStatus;
+  reviewed_at: string | null;
+  created_at: string;
+};
+
+const date = new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+export function dateLabel(value: string) {
+  return date.format(new Date(value));
+}
+
+export function leaveDays(start: string, end: string) {
+  return (Date.parse(end) - Date.parse(start)) / 86_400_000 + 1;
+}
