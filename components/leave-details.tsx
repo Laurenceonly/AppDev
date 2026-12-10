@@ -17,16 +17,19 @@ export function LeaveDetails({ entry, requester, own, canReview, preview = false
     <header className="request-details-heading">
       <div>
         <h2 id="request-details-title">{preview ? `${entry.leave_type} leave` : 'Request details'}</h2>
-        {preview && <p>{requester} · {dateLabel(entry.created_at)}</p>}
+        {preview && <p>Requested by {requester} on {dateLabel(entry.created_at)}</p>}
       </div>
       {entry.status === 'pending' && <Status value={entry.status} />}
     </header>
-    <dl className="details">
+    <dl className="details request-schedule" aria-label="Leave schedule">
       <div><dt>Start date</dt><dd>{dateLabel(entry.start_date)}</dd></div>
       <div><dt>End date</dt><dd>{dateLabel(entry.end_date)}</dd></div>
       <div><dt>Duration</dt><dd>{days} calendar {days === 1 ? 'day' : 'days'}</dd></div>
-      <div className="wide"><dt>Reason</dt><dd className="preserve-lines">{entry.reason}</dd></div>
     </dl>
+    <section className="request-reason">
+      <h3>Reason for leave</h3>
+      <p className="preserve-lines">{entry.reason}</p>
+    </section>
     {entry.status !== 'pending' && <div className="decision-summary">
       <div><h3>Decision</h3>{entry.reviewed_at && <p>{dateLabel(entry.reviewed_at)}</p>}</div>
       <Status value={entry.status} />

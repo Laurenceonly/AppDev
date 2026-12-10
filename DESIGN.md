@@ -161,11 +161,11 @@ Use Segoe UI with system sans-serif fallbacks. Page and authentication titles ar
 
 ## Layout
 
-Use the 4 px spacing grid. Align the page title and primary action. Keep the request table and selected details side by side at 70rem and wider. When space is tighter, use a full-width list and open details on the dedicated route. At 48rem and below, the 13rem rail becomes top navigation. At 36rem and below, place dates and duration beneath the record title and keep the status visible beside the title.
+Use the 4 px spacing grid. Align the page title and primary action. Cap workspace content at 75rem. At 70rem and wider, put the request table and selected details on one bordered surface with a vertical divider. Mark the selected record with a cobalt edge and tint. When space is tighter, use a full-width list and open details on the dedicated route. At 48rem and below, the 13rem rail becomes top navigation. At 36rem and below, place dates and duration beneath the record title and keep the status visible beside the title.
 
 ## Elevation & Depth
 
-Group related information on white surfaces with one-pixel borders. Use a subtle cool tint for table headers and recorded decisions. Use a dim slate backdrop for confirmations.
+Group related information on white surfaces with one-pixel borders. Use a subtle cool tint for table headers, the leave schedule, and recorded decisions. Give the reason for leave its own heading and separate the actions with a divider. Use a dim slate backdrop for confirmations.
 
 ## Shapes
 
