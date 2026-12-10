@@ -1,6 +1,6 @@
 # StaffDesk recorded demonstration
 
-Use the deployed URL, a dedicated employee account, a dedicated HR account, and synthetic records. Open the two accounts in separate browser profiles or windows before recording. Verify both accounts with the final deployment.
+Use the deployed URL and synthetic records. Prepare confirmed demo accounts for the employee workflow, HR review, and the second employee’s access check. Keep the sessions in separate browser profiles or contexts. Verify fresh signup and confirmation separately if delivery is available, and record the observed result before filming.
 
 1. **Title**  
    “Our project is StaffDesk, a staff records and leave management system.”
@@ -17,8 +17,9 @@ Use the deployed URL, a dedicated employee account, a dedicated HR account, and 
 
 | Account | Action and expected result |
 | --- | --- |
-| Signed out | Open the live URL and show the sign-in page and Create account link. Sign in as the employee. |
+| Signed out | Open the live URL and show Create account. If live email delivery was verified, demonstrate signup and confirmation. Sign in with a confirmed demo employee account to continue the walkthrough. Keep confirmation links and login credentials out of the recording. |
 | Employee | Submit a Personal leave request, open its detail page, edit the reason, and show the saved change. Create a second temporary request and delete it while it is pending. |
+| Second employee | Before recording, confirm that the first employee’s request is absent from My leave and that opening its detail or edit URL does not expose the record or allow changes. |
 | HR | Add a demo department, rename it, and assign the employee to it in the staff directory. Review the first leave request and approve it. |
 | Employee | Refresh My leave and show the Approved result. Show the new department on My profile, then sign out. |
 
