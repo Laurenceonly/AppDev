@@ -305,6 +305,8 @@ a { color: var(--brand); text-underline-offset: .18em; }
 }
 
 .sidebar-account form { display: flex; justify-content: center; margin-block-start: var(--space-2); }
+.sidebar-account .identity { justify-content: center; }
+.sidebar-account .identity-copy { text-align: center; }
 .sidebar .button.quiet { padding-inline: var(--space-2); color: var(--navigation-text); }
 .sidebar-account .submit-label > span { text-align: center; }
 .identity { display: flex; align-items: center; gap: var(--space-3); min-inline-size: 0; }
