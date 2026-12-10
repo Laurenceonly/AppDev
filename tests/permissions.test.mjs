@@ -29,22 +29,35 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
   }
 
   await db.exec('set role anon');
+  await assert.rejects(db.query('select * from public.profiles'), { code: '42501' });
   await assert.rejects(db.query('select * from public.leave_requests'), { code: '42501' });
   await assert.rejects(db.query("select public.rename_my_profile('Anonymous')"), { code: '42501' });
   await actAs(employee);
   const mine = await db.query('select id, role from public.profiles');
   assert.deepEqual(mine.rows, [{ id: employee, role: 'employee' }]);
+  assert.equal((await db.query('select id from public.departments')).rows.length, 3);
   await db.query("select public.rename_my_profile('Avery Cruz')");
   assert.equal((await db.query('select display_name from public.profiles')).rows[0].display_name, 'Avery Cruz');
   await assert.rejects(db.query("update public.profiles set role = 'hr'"), { code: '42501' });
+  assert.equal((await db.query("update public.profiles set job_title = 'Coordinator' where id = $1", [employee])).affectedRows, 0);
   await assert.rejects(db.query("insert into public.departments(name) values ('Unauthorized')"), { code: '42501' });
   await assert.rejects(db.query(`insert into public.leave_requests (leave_type, start_date, end_date, reason, status)
     values (${dates}, 'approved')`), { code: '42501' });
+  const insertWithFields = 'insert into public.leave_requests (leave_type, start_date, end_date, reason) values ($1, $2, $3, $4)';
+  for (const fields of [
+    ['Unknown', '2026-12-08', '2026-12-09', 'Demo time off'],
+    ['Personal', '2026-12-09', '2026-12-08', 'Demo time off'],
+    ['Personal', '2026-12-08', '2026-12-09', ' ab '],
+    ['Personal', '2026-12-08', '2026-12-09', 'a'.repeat(1001)],
+  ]) {
+    await assert.rejects(db.query(insertWithFields, fields), { code: '23514' });
+  }
   const first = (await db.query(insertLeave)).rows[0].id;
   const disposable = (await db.query(insertLeave)).rows[0].id;
   assert.equal((await db.query('select id from public.leave_requests')).rows.length, 2);
   assert.equal((await db.query("update public.leave_requests set reason = 'Updated demo reason' where id = $1", [first])).affectedRows, 1);
   assert.equal((await db.query('delete from public.leave_requests where id = $1', [disposable])).affectedRows, 1);
+  const second = (await db.query(insertLeave)).rows[0].id;
 
   await actAs(coworker);
   assert.deepEqual((await db.query('select id from public.leave_requests')).rows, []);
@@ -54,21 +67,37 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
 
   await actAs(hr);
   assert.equal((await db.query('select id from public.profiles')).rows.length, 3);
-  assert.equal((await db.query('select id from public.leave_requests')).rows.length, 1);
+  assert.equal((await db.query('select id from public.leave_requests')).rows.length, 2);
   const personal = (await db.query(insertLeave)).rows[0].id;
   await assert.rejects(db.query("select public.review_leave($1, 'approved')", [personal]), { code: 'P0001' });
+  const decisionQuery = 'select status, reviewed_by, reviewed_at, reason from public.leave_requests where id = $1';
+  assert.deepEqual((await db.query(decisionQuery, [personal])).rows, [
+    { status: 'pending', reviewed_by: null, reviewed_at: null, reason: 'Demo time off' },
+  ]);
   await db.query("select public.review_leave($1, 'approved')", [first]);
+  const approved = (await db.query(decisionQuery, [first])).rows[0];
+  assert.equal(approved.status, 'approved');
+  assert.equal(approved.reviewed_by, hr);
+  assert.ok(approved.reviewed_at instanceof Date && Number.isFinite(approved.reviewed_at.valueOf()));
+  assert.equal(approved.reason, 'Updated demo reason');
   await assert.rejects(db.query("select public.review_leave($1, 'declined')", [first]), { code: 'P0001' });
+  await db.query("select public.review_leave($1, 'declined')", [second]);
+  const declined = (await db.query(decisionQuery, [second])).rows[0];
+  assert.equal(declined.status, 'declined');
+  assert.equal(declined.reviewed_by, hr);
+  assert.ok(declined.reviewed_at instanceof Date && Number.isFinite(declined.reviewed_at.valueOf()));
+
   const department = (await db.query("insert into public.departments(name) values ('Finance') returning id")).rows[0].id;
   await db.query("update public.departments set name = 'Finance and Accounting' where id = $1", [department]);
+  await assert.rejects(db.query('update public.profiles set department_id = $1 where id = $2', [hr, employee]), { code: '23503' });
   await db.query("update public.profiles set department_id = $1, job_title = 'Coordinator' where id = $2", [department, employee]);
   await assert.rejects(db.query('delete from public.departments where id = $1', [department]), { code: '23503' });
   await db.query('update public.profiles set department_id = null where id = $1', [employee]);
   assert.equal((await db.query('delete from public.departments where id = $1', [department])).affectedRows, 1);
 
   await actAs(employee);
-  const history = await db.query('select status, reviewed_by, reason from public.leave_requests');
-  assert.deepEqual(history.rows, [{ status: 'approved', reviewed_by: hr, reason: 'Updated demo reason' }]);
   assert.equal((await db.query('delete from public.leave_requests where id = $1', [first])).affectedRows, 0);
   assert.equal((await db.query("update public.leave_requests set reason = 'Too late' where id = $1", [first])).affectedRows, 0);
+  assert.deepEqual((await db.query(decisionQuery, [first])).rows, [approved]);
+  assert.deepEqual((await db.query(decisionQuery, [second])).rows, [declined]);
 });

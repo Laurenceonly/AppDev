@@ -9,7 +9,9 @@ export default async function EditLeave({ params, searchParams }: { params: Prom
   const { db, profile } = await session();
   const { id } = await params;
   if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) notFound();
-  const { data: entry, error } = await db.from('leave_requests').select('*').eq('id', id).eq('employee_id', profile.id).maybeSingle();
+  const { data: entry, error } = await db.from('leave_requests')
+    .select('id, leave_type, start_date, end_date, reason, status')
+    .eq('id', id).eq('employee_id', profile.id).maybeSingle();
   if (error) throw new Error('Request could not be loaded');
   if (!entry) notFound();
   if (entry.status !== 'pending') redirect(`/workspace/leave/${entry.id}?error=changed`);

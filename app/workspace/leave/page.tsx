@@ -16,7 +16,7 @@ export default async function MyLeave({ searchParams }: { searchParams: PageQuer
   if (error) throw new Error('Requests could not be loaded');
   return <>
     <PageHeading title="My leave" description="Track your requests and update those waiting for review."
-      action={<Link className="button primary" href="/workspace/leave/new"><Plus size={18} aria-hidden="true" />New request</Link>} />
+      action={<Link className="button primary" href="/workspace/leave/new"><Plus size={18} aria-hidden="true" />Request leave</Link>} />
     <Notice query={query} />
     <section className="sheet" aria-label="Leave requests">
       <nav className="filters" aria-label="Filter by status">{(['all', ...leaveStatuses] as const).map((filter) => (

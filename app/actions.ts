@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { database, hrSession, session } from '@/lib/supabase';
-import { leaveTypes } from '@/lib/leave';
+import { leaveTypes, type LeaveFormState } from '@/lib/leave';
 
 const leavePath = '/workspace/leave';
 const departmentPath = '/workspace/departments';
@@ -59,23 +59,31 @@ export async function signOut() {
   redirect('/login');
 }
 
-export async function saveLeave(data: FormData) {
+export async function saveLeave(previous: LeaveFormState | null, data: FormData): Promise<LeaveFormState> {
   const { db, profile } = await session();
   const id = input(data, 'id');
   const leave_type = input(data, 'leave_type');
   const start_date = input(data, 'start_date');
   const end_date = input(data, 'end_date');
-  const reason = input(data, 'reason');
+  const reason = String(data.get('reason') ?? '');
   if (id && !uuid(id)) result(leavePath, 'error', 'changed');
-  const formPath = id ? `${leavePath}/${id}/edit` : `${leavePath}/new`;
-  if (!leaveTypes.some((type) => type === leave_type) || !validDate(start_date) || !validDate(end_date)
-    || end_date < start_date || !validLength(reason, 3, 1000)) result(formPath, 'error', 'invalid-leave');
-
   const fields = { leave_type, start_date, end_date, reason };
-  const query = id ? db.from('leave_requests').update(fields).eq('id', id).eq('employee_id', profile.id).eq('status', 'pending')
-    : db.from('leave_requests').insert(fields);
+  const failure = (error: LeaveFormState['error']): LeaveFormState => ({
+    attempt: (previous?.attempt ?? 0) + 1,
+    fields,
+    error,
+  });
+  if (!validDate(start_date) || !validDate(end_date)) return failure('invalid-leave');
+  if (end_date < start_date) return failure('date-order');
+  if (!leaveTypes.some((type) => type === leave_type) || !validLength(reason.trim(), 3, 1000)) {
+    return failure('invalid-leave');
+  }
+
+  const values = { ...fields, reason: reason.trim() };
+  const query = id ? db.from('leave_requests').update(values).eq('id', id).eq('employee_id', profile.id).eq('status', 'pending')
+    : db.from('leave_requests').insert(values);
   const { data: saved, error } = await query.select('id').maybeSingle();
-  if (error) result(formPath, 'error', 'save');
+  if (error) return failure('save');
   if (!saved) result(leavePath, 'error', 'changed');
   result(`${leavePath}/${saved.id}`, 'ok', id ? 'updated' : 'submitted');
 }

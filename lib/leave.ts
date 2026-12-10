@@ -2,6 +2,11 @@ export const leaveTypes = ['Vacation', 'Sick', 'Personal', 'Other'] as const;
 export const leaveStatuses = ['pending', 'approved', 'declined'] as const;
 
 export type LeaveStatus = (typeof leaveStatuses)[number];
+export type LeaveFormState = {
+  attempt: number;
+  fields: { leave_type: string; start_date: string; end_date: string; reason: string };
+  error: 'date-order' | 'invalid-leave' | 'save';
+};
 export type LeaveRequest = {
   id: string;
   employee_id: string;

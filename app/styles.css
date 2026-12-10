@@ -165,6 +165,8 @@ textarea { resize: vertical; }
   .stat-icon { width: 32px; height: 32px; }
   .stat strong + span { font-size: .79rem; }
   .leave-row { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; padding-inline: .75rem; }
-  .leave-row .row-icon, .row-duration { display: none; }
+  .leave-row .row-icon { display: none; }
+  .leave-row .status { grid-column: 2; grid-row: 1; }
+  .leave-row .row-duration { grid-column: 1; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
 }
