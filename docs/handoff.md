@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Removed the logo and name from the mobile header while retaining the menu button and drawer branding; phone visual review pending. |
 | 2026-12-11 | Refined confirmation dialog typography, spacing and shadow, and added sign-out explanation. TypeScript passed; visual review pending. |
 | 2026-12-11 | Hid page and confirmation-dialog scrollbars while retaining scrolling. Sidebar and mobile navigation scrollbars were already hidden. Browser review remains pending. |
 | 2026-12-11 | Inset select arrows and expandable-record chevrons from their right edges; visual browser review is pending. |
