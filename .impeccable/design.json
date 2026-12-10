@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T10:14:02.538Z",
+  "title": "Design System: StaffDesk",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text"
+      },
+      "brand": {
+        "role": "primary",
+        "displayName": "Cobalt"
+      },
+      "brand-strong": {
+        "role": "primary",
+        "displayName": "Deep cobalt"
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Soft cobalt"
+      },
+      "navigation": {
+        "role": "primary",
+        "displayName": "Tinted navigation"
+      },
+      "navigation-text": {
+        "role": "primary",
+        "displayName": "Pale navigation text"
+      },
+      "navigation-rule": {
+        "role": "primary",
+        "displayName": "Navigation divider"
+      },
+      "navigation-active": {
+        "role": "primary",
+        "displayName": "Active navigation"
+      },
+      "navigation-focus": {
+        "role": "primary",
+        "displayName": "Navigation focus"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Pale neutral canvas"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White surface"
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Hovered surface"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Light row divider"
+      },
+      "input-line": {
+        "role": "neutral",
+        "displayName": "Strong field border"
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Cobalt focus"
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Approval blue"
+      },
+      "success-bg": {
+        "role": "neutral",
+        "displayName": "Approval tint"
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "Pending amber"
+      },
+      "warning-bg": {
+        "role": "neutral",
+        "displayName": "Pending tint"
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Declined rose"
+      },
+      "danger-bg": {
+        "role": "neutral",
+        "displayName": "Danger tint"
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Slate dialog backdrop"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Workspace and authentication titles."
+      },
+      "title": {
+        "displayName": "Sheet heading",
+        "purpose": "Sections and record groups."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page copy and form values."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Visible form labels."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button labels."
+      },
+      "status": {
+        "displayName": "Status",
+        "purpose": "Written leave status."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Shared easing for state changes."
+      },
+      {
+        "name": "press-time",
+        "value": "110ms",
+        "purpose": "Enabled button press feedback."
+      },
+      {
+        "name": "disclosure",
+        "value": "150ms",
+        "purpose": "Rotate the chevron as a record opens."
+      },
+      {
+        "name": "dialog-entry",
+        "value": "180ms",
+        "purpose": "Fade in a confirmation dialog."
+      },
+      {
+        "name": "request-title-change",
+        "value": "150ms",
+        "purpose": "Brief opacity feedback when a different record is selected."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "request-split",
+        "value": "70rem"
+      },
+      {
+        "name": "header",
+        "value": "48rem"
+      },
+      {
+        "name": "compact",
+        "value": "36rem"
+      },
+      {
+        "name": "single-column-details",
+        "value": "22rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action in a page header or form.",
+      "html": "<button type=\"button\" class=\"ds-button\">Request leave</button>",
+      "css": ".ds-button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); background: var(--brand, #3155d9); color: var(--surface, #ffffff); } .ds-button:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-button:active:not(:disabled) { transform: translateY(1px); } .ds-button:disabled { cursor: wait; background: var(--surface-hover, #f5f7fd); color: var(--muted, #536078); border-color: var(--line, #e2e7f0); } @media (hover: hover) and (pointer: fine) { .ds-button:not(:disabled):hover { background: var(--brand-strong, #2442b8); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active:not(:disabled) { transform: none; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative or supporting action.",
+      "html": "<button type=\"button\" class=\"ds-button\">Cancel</button>",
+      "css": ".ds-button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); background: var(--surface, #ffffff); color: var(--ink, #141b2d); border-color: var(--input-line, #8290aa); } .ds-button:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-button:active:not(:disabled) { transform: translateY(1px); } .ds-button:disabled { cursor: wait; background: var(--surface-hover, #f5f7fd); color: var(--muted, #536078); border-color: var(--line, #e2e7f0); } @media (hover: hover) and (pointer: fine) { .ds-button:not(:disabled):hover { background: var(--brand-soft, #edf2ff); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active:not(:disabled) { transform: none; } }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Utility action with a transparent surface.",
+      "html": "<button type=\"button\" class=\"ds-button\">Sign out</button>",
+      "css": ".ds-button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); background: transparent; color: var(--brand, #3155d9); } .ds-button:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-button:active:not(:disabled) { transform: translateY(1px); } .ds-button:disabled { cursor: wait; background: var(--surface-hover, #f5f7fd); color: var(--muted, #536078); border-color: var(--line, #e2e7f0); } @media (hover: hover) and (pointer: fine) { .ds-button:not(:disabled):hover { background: var(--brand-soft, #edf2ff); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active:not(:disabled) { transform: none; } }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action with an outlined danger treatment.",
+      "html": "<button type=\"button\" class=\"ds-button\">Delete request</button>",
+      "css": ".ds-button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); background: var(--surface, #ffffff); color: var(--danger, #932947); border-color: currentColor; } .ds-button:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-button:active:not(:disabled) { transform: translateY(1px); } .ds-button:disabled { cursor: wait; background: var(--surface-hover, #f5f7fd); color: var(--muted, #536078); border-color: var(--line, #e2e7f0); } @media (hover: hover) and (pointer: fine) { .ds-button:not(:disabled):hover { background: var(--danger-bg, #fcecf1); } } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active:not(:disabled) { transform: none; } }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Visible label above a native input with a strong resting border.",
+      "html": "<label class=\"ds-label\">Work email<input type=\"email\" class=\"ds-input\" autocomplete=\"email\"></label>",
+      "css": ".ds-label { font-family: \"Segoe UI\", system-ui, sans-serif; line-height: 1.5; display: grid; gap: var(--space-1, .25rem); color: var(--ink, #141b2d); display: inline-grid; } .ds-input { box-sizing: border-box; font-family: \"Segoe UI\", system-ui, sans-serif; line-height: 1.5; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; border: 1px solid var(--input-line, #8290aa); border-radius: var(--radius, 8px); background: var(--surface, #ffffff); color: var(--ink, #141b2d); padding: var(--space-2, .5rem) var(--space-3, .75rem); font-size: 1rem; font-weight: 400; caret-color: var(--brand, #3155d9); } .ds-input:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--danger, #932947); }"
+    },
+    {
+      "name": "Workspace Navigation",
+      "kind": "nav",
+      "refersTo": "workspace-navigation",
+      "description": "light navigation with a persistent current location.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Workspace\"><a class=\"ds-nav-link\" href=\"#overview\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg>Overview</a><a class=\"ds-nav-link\" href=\"#leave\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"></path><path d=\"M16 2v4\"></path><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"></rect><path d=\"M3 10h18\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M16 14h.01\"></path><path d=\"M8 18h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M16 18h.01\"></path></svg>My leave</a><a class=\"ds-nav-link\" href=\"#profile\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"></circle><path d=\"M20 21a8 8 0 0 0-16 0\"></path></svg>My profile</a></nav>",
+      "css": ".ds-nav { font-family: \"Segoe UI\", system-ui, sans-serif; display: grid; gap: var(--space-1, .25rem); width: 13rem; max-width: 100%; box-sizing: border-box; padding: var(--space-5, 1.25rem) var(--space-3, .75rem) var(--space-4, 1rem); color: var(--surface, #ffffff); background: var(--navigation, #f8fafe); } .ds-nav-link { display: flex; align-items: center; gap: var(--space-2, .5rem); min-block-size: 44px; min-inline-size: 0; padding: var(--space-2, .5rem) var(--space-3, .75rem); border-radius: var(--radius, 8px); color: var(--navigation-text, #536078); text-decoration: none; font-size: .9375rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; touch-action: manipulation; } .ds-nav-link svg { flex: none; } .ds-nav-link[aria-current] { background: var(--navigation-active, #edf2ff); color: var(--brand-strong, #2442b8); } .ds-nav-link:focus-visible { outline: 2px solid var(--navigation-focus, #3155d9); outline-offset: -2px; } @media (hover: hover) and (pointer: fine) { .ds-nav-link:hover { background: var(--navigation-active, #edf2ff); } } @media (max-width: 48rem) { .ds-nav { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-3, .75rem) var(--space-4, 1rem); } .ds-nav-link { justify-content: center; padding-inline: var(--space-1, .25rem); text-align: center; } .ds-nav-link svg { display: none; } }"
+    },
+    {
+      "name": "Leave Status Labels",
+      "kind": "chip",
+      "refersTo": "status-pending",
+      "description": "A written status and matching dot identify the state of a leave request.",
+      "html": "<span class=\"ds-status ds-pending\">Pending</span> <span class=\"ds-status ds-approved\">Approved</span> <span class=\"ds-status ds-declined\">Declined</span>",
+      "css": ".ds-status { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-self: end; gap: var(--space-2, .5rem); border-radius: var(--radius, 8px); padding: var(--space-1, .25rem) var(--space-2, .5rem); font-size: .8125rem; font-weight: 650; line-height: 1.4; } .ds-pending { color: var(--warning, #775210); background: var(--warning-bg, #fff3d8); } .ds-approved { color: var(--success, #2442b8); background: var(--success-bg, #edf2ff); } .ds-declined { color: var(--danger, #932947); background: var(--danger-bg, #fcecf1); }"
+    },
+    {
+      "name": "Record Sheet",
+      "kind": "card",
+      "refersTo": "record-sheet",
+      "description": "Ruled white sheet with a compact heading and linked leave rows.",
+      "html": "<section class=\"ds-sheet\"><div class=\"ds-sheet-heading\"><h2>Recent requests</h2><a href=\"#requests\">View all</a></div><ul class=\"ds-list\"><li><a class=\"ds-row\" href=\"#personal\"><span class=\"ds-row-title\"><strong>Personal</strong><span>Dec 10, 2026</span></span><span class=\"ds-duration\">1 day</span><span class=\"ds-status ds-approved\">Approved</span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-arrow\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></a></li></ul></section>",
+      "css": ".ds-sheet { font-family: \"Segoe UI\", system-ui, sans-serif; line-height: 1.5; min-inline-size: 0; border: 1px solid var(--line, #e2e7f0); border-radius: var(--card-radius, 12px); background: var(--surface, #ffffff); } .ds-sheet-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2, .5rem) var(--space-4, 1rem); padding: var(--space-3, .75rem) var(--space-5, 1.25rem); border-block-end: 1px solid var(--line, #e2e7f0); } .ds-sheet-heading h2 { margin: 0; font-size: 1.125rem; font-weight: 650; } .ds-sheet-heading a { color: var(--brand, #3155d9); text-underline-offset: .18em; display: inline-flex; align-items: center; min-block-size: 44px; font-size: .9375rem; font-weight: 650; } .ds-list { margin: 0; padding: 0; list-style: none; } .ds-list li + li { border-block-start: 1px solid var(--line, #e2e7f0); } .ds-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, 7rem) 6.5rem auto; align-items: center; gap: var(--space-3, .75rem); min-block-size: 64px; padding: var(--space-3, .75rem) var(--space-5, 1.25rem); color: var(--ink, #141b2d); text-decoration: none; touch-action: manipulation; } .ds-row:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; outline-offset: -2px; } .ds-sheet-heading a:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-row-title { min-inline-size: 0; overflow-wrap: anywhere; } .ds-row-title strong, .ds-row-title > span { display: block; } .ds-row-title > span, .ds-duration, .ds-arrow { color: var(--muted, #536078); font-size: .875rem; } .ds-duration { font-variant-numeric: tabular-nums; } .ds-status { display: inline-flex; align-items: center; justify-self: end; gap: var(--space-2, .5rem); border-radius: var(--radius, 8px); padding: var(--space-1, .25rem) var(--space-2, .5rem); font-size: .8125rem; font-weight: 650; line-height: 1.4; } .ds-approved { color: var(--success, #2442b8); background: var(--success-bg, #edf2ff); } @media (hover: hover) and (pointer: fine) { .ds-row:hover { background: var(--surface-hover, #f5f7fd); } } @media (max-width: 36rem) { .ds-sheet-heading, .ds-row { padding-inline: var(--space-3, .75rem); } .ds-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1, .25rem) var(--space-3, .75rem); } .ds-row .ds-status { grid-column: 2; grid-row: 1; } .ds-duration { grid-column: 1; } .ds-arrow { display: none; } }"
+    },
+    {
+      "name": "Authentication Panel",
+      "kind": "card",
+      "refersTo": "authentication-panel",
+      "description": "White sign-in panel with a single form and an account-switch link.",
+      "html": "<section class=\"ds-auth\"><div class=\"ds-brand\"><span class=\"ds-brand-mark\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg></span>StaffDesk</div><h1>Sign in to StaffDesk</h1><p>Use your work email to access your workspace.</p><form class=\"ds-auth-form\"><label>Work email<input type=\"email\" autocomplete=\"email\"></label><label>Password<input type=\"password\" autocomplete=\"current-password\"></label><button type=\"button\">Sign in</button></form><p class=\"ds-auth-switch\">New to StaffDesk? <a href=\"#signup\">Create an account</a></p></section>",
+      "css": ".ds-auth { box-sizing: border-box; font-family: \"Segoe UI\", system-ui, sans-serif; line-height: 1.5; color: var(--ink, #141b2d); inline-size: min(100%, 27rem); border: 1px solid var(--line, #e2e7f0); border-radius: var(--card-radius, 12px); background: var(--surface, #ffffff); padding: var(--space-6, 1.5rem); } .ds-brand { display: inline-flex; gap: var(--space-2, .5rem); align-items: center; font-size: 1.25rem; font-weight: 720; letter-spacing: -.025em; line-height: 1.25; margin-block-end: var(--space-8, 2rem); } .ds-brand-mark { flex: none; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--radius, 8px); background: var(--brand, #3155d9); color: var(--surface, #ffffff); } .ds-auth h1 { margin: 0; font-size: clamp(1.75rem, 2.8vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; } .ds-auth p { margin: 0; margin-block-start: var(--space-2, .5rem); max-inline-size: 64ch; color: var(--muted, #536078); overflow-wrap: anywhere; } .ds-auth-form { margin-block-start: var(--space-6, 1.5rem); margin-block-start: var(--space-6, 1.5rem); } .ds-auth label { display: grid; gap: var(--space-1, .25rem); min-inline-size: 0; font-size: .9375rem; font-weight: 650; } .ds-auth input { box-sizing: border-box; font-family: \"Segoe UI\", system-ui, sans-serif; line-height: 1.5; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; border: 1px solid var(--input-line, #8290aa); border-radius: var(--radius, 8px); background: var(--surface, #ffffff); color: var(--ink, #141b2d); padding: var(--space-2, .5rem) var(--space-3, .75rem); font-size: 1rem; font-weight: 400; caret-color: var(--brand, #3155d9); } .ds-auth button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); background: var(--brand, #3155d9); color: var(--surface, #ffffff); } .ds-auth p.ds-auth-switch { margin-block-start: var(--space-6, 1.5rem); padding-block-start: var(--space-4, 1rem); border-block-start: 1px solid var(--line, #e2e7f0); font-size: .9375rem; } .ds-auth-switch a { color: var(--brand, #3155d9); font-weight: 650; text-underline-offset: .18em; } .ds-auth :is(a, button, input):focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-auth button:active { transform: translateY(1px); } @media (hover: hover) and (pointer: fine) { .ds-auth button:hover { background: var(--brand-strong, #2442b8); } } @media (prefers-reduced-motion: reduce) { .ds-auth button { transition: none; } .ds-auth button:active { transform: none; } }"
+    },
+    {
+      "name": "Confirmation Dialog",
+      "kind": "custom",
+      "refersTo": "confirmation-dialog",
+      "description": "Native modal treatment with a secondary Cancel action and an explicitly labeled confirmation.",
+      "html": "<dialog open class=\"ds-dialog\" aria-label=\"Delete this pending leave request?\"><h2>Delete this pending leave request?</h2><div class=\"ds-footer\"><button class=\"ds-secondary\" type=\"button\">Cancel</button><button class=\"ds-danger\" type=\"button\">Delete request</button></div></dialog>",
+      "css": ".ds-dialog { box-sizing: border-box; position: static; font-family: \"Segoe UI\", system-ui, sans-serif; inline-size: min(calc(100% - var(--space-8, 2rem)), 26rem); max-block-size: calc(100% - var(--space-8, 2rem)); overflow: auto; padding: var(--space-6, 1.5rem); border: 1px solid var(--line, #e2e7f0); border-radius: var(--card-radius, 12px); background: var(--surface, #ffffff); color: var(--ink, #141b2d); opacity: 1; transition: opacity 180ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)); } .ds-dialog::backdrop { background: var(--scrim, rgb(20 27 45 / 38%)); } .ds-dialog h2 { margin: 0; margin-block-end: var(--space-5, 1.25rem); font-size: 1.1875rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; } .ds-footer { display: flex; flex-wrap: wrap; gap: var(--space-3, .75rem); justify-content: flex-end; } .ds-dialog button { font-family: \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, .5rem); min-block-size: 44px; max-inline-size: 100%; padding: var(--space-2, .5rem) var(--space-4, 1rem); border: 1px solid transparent; border-radius: var(--radius, 8px); text-align: center; text-decoration: none; font-size: .9375rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; touch-action: manipulation; transition: transform var(--press-time, 110ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)); } .ds-dialog .ds-secondary { background: var(--surface, #ffffff); color: var(--ink, #141b2d); border-color: var(--input-line, #8290aa); } .ds-dialog .ds-danger { background: var(--danger, #932947); color: var(--surface, #ffffff); border-color: transparent; } .ds-dialog button:focus-visible { outline: 2px solid var(--focus, var(--navigation-focus)); outline-offset: 3px; } .ds-dialog button:active:not(:disabled) { transform: translateY(1px); } @media (hover: hover) and (pointer: fine) { .ds-dialog .ds-secondary:hover { background: var(--brand-soft, #edf2ff); } .ds-dialog .ds-danger:hover { text-decoration: underline; } } @media (prefers-reduced-motion: reduce) { .ds-dialog, .ds-dialog button { transition: none; } .ds-dialog button:active:not(:disabled) { transform: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "StaffDesk light workspace",
+    "overview": "A cool gray workspace with cobalt actions, ruled records, and a compact request detail panel. On narrow screens, select a request to open its own page.",
+    "keyCharacteristics": [
+      "Compact light navigation",
+      "Visible text statuses",
+      "Aligned request columns",
+      "One primary action per task"
+    ],
+    "rules": [
+      {
+        "name": "Written statuses",
+        "body": "Always include the request status text.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Keep the selected request visible beside its details where space permits."
+    ],
+    "donts": [
+      "Avoid gradients and decorative shadows."
+    ]
+  }
+}
