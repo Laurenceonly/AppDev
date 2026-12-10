@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { CalendarCheck, ChevronDown, ChevronRight, Plus } from 'lucide-react';
+import { ChevronDown, ChevronRight, Plus } from 'lucide-react';
+import { BrandMark } from '@/components/brand-mark';
 import { dateLabel, leaveDays, leaveStatusLabels, leaveStatuses, type LeaveListEntry, type LeaveStatus } from '@/lib/leave';
 
 const errors: Record<string, string> = {
@@ -43,7 +44,7 @@ export function Notice({ query }: { query: Awaited<PageQuery> }) {
 }
 
 export function Brand() {
-  return <span className="brand"><span className="brand-mark"><CalendarCheck size={20} aria-hidden="true" /></span>StaffDesk</span>;
+  return <span className="brand"><BrandMark />StaffDesk</span>;
 }
 
 export function PageHeading({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {

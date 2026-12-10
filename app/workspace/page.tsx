@@ -7,6 +7,10 @@ export const metadata = { title: 'Overview' };
 
 export default async function Overview({ searchParams }: { searchParams: PageQuery }) {
   const { db, profile } = await session();
+  if (profile.role === 'hr') {
+    return <PageHeading title="Overview" description="Review staff leave requests and manage your people workspace."
+      action={<Link className="button primary" href="/workspace/review">Review staff requests</Link>} />;
+  }
   const own = () => db.from('leave_requests').select('id', { count: 'exact', head: true }).eq('employee_id', profile.id);
   const [total, pending, approved, recent] = await Promise.all([
     own(), own().eq('status', 'pending'), own().eq('status', 'approved'),

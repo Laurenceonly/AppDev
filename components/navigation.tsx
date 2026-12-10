@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Building2, CalendarDays, ClipboardCheck, ContactRound, House, UserRound } from 'lucide-react';
 
-const common = [
-  { label: 'Overview', href: '/workspace', icon: House },
+const overview = { label: 'Overview', href: '/workspace', icon: House };
+
+const personal = [
   { label: 'My leave', href: '/workspace/leave', icon: CalendarDays },
   { label: 'My profile', href: '/workspace/profile', icon: UserRound },
 ];
@@ -16,14 +17,15 @@ const management = [
   { label: 'Departments', href: '/workspace/departments', icon: Building2 },
 ];
 
-export function Navigation({ isHR }: { isHR: boolean }) {
+export function Navigation({ isHR, onNavigate }: { isHR: boolean; onNavigate?: () => void }) {
   const path = usePathname();
-  const render = ({ label, href, icon: Icon }: (typeof common)[number]) => {
+  const render = ({ label, href, icon: Icon }: (typeof personal)[number] | typeof overview) => {
     const current = path === href || (href !== '/workspace' && path.startsWith(`${href}/`));
-    return <Link key={href} href={href} aria-current={path === href ? 'page' : current ? 'location' : undefined}><Icon size={17} aria-hidden="true" />{label}</Link>;
+    return <Link key={href} href={href} onClick={onNavigate} aria-current={path === href ? 'page' : current ? 'location' : undefined}><Icon size={17} aria-hidden="true" />{label}</Link>;
   };
   return <nav aria-label="Workspace" className="navigation">
-    <div className="nav-group" role="group" aria-label="My workspace">{common.map(render)}</div>
+    <div className="nav-group">{render(overview)}</div>
+    <div className="nav-group" role="group" aria-labelledby="personal-navigation-label"><span className="nav-label" id="personal-navigation-label">Personal</span>{personal.filter(({ href }) => !isHR || href !== '/workspace/leave').map(render)}</div>
     {isHR && <div className="nav-group" role="group" aria-labelledby="hr-navigation-label"><span className="nav-label" id="hr-navigation-label">HR management</span>{management.map(render)}</div>}
   </nav>;
 }

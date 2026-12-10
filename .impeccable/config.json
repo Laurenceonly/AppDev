@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-10T15:35:43.107Z",
+        "reason": "user confirmed Inter as the cross-device font"
+      }
+    ]
+  }
+}

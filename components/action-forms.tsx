@@ -1,22 +1,33 @@
 'use client';
 
-import { Fragment, useActionState } from 'react';
+import { Fragment, useActionState, useState } from 'react';
 import { assignStaff, saveDepartment, saveProfile, signIn, signUp } from '@/app/actions';
 import { Submit } from './submit';
 import { Notice } from './ui';
 
+function PasswordField({ signup }: { signup: boolean }) {
+  const [password, setPassword] = useState('');
+  const types = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter((pattern) => pattern.test(password)).length;
+  const level = password.length < 8 ? 1 : password.length >= 12 && types >= 3 ? 3 : password.length >= 10 && types >= 2 ? 2 : 1;
+  const label = level === 3 ? 'Strong' : level === 2 ? 'Fair' : 'Weak';
+
+  return <div className="field">
+    <label htmlFor="auth-password">Password</label>
+    <input type="password" id="auth-password" name="password" placeholder="Password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 8 : undefined} maxLength={72} aria-describedby={signup ? 'signup-password-hint' : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
+    {signup && <div id="signup-password-hint" className="password-feedback">
+      {password ? <><div className={`password-meter level-${level}`} aria-hidden="true"><span /><span /><span /></div><span>Password strength: {label}{password.length < 8 ? ' · At least 8 characters required' : ''}</span></> : <span className="auth-visually-hidden">Password must be 8 to 72 characters.</span>}
+    </div>}
+  </div>;
+}
+
 export function AuthFields({ signup }: { signup: boolean }) {
   const [state, action] = useActionState(signup ? signUp : signIn, null);
-  return <form action={action} className="form-stack">
+  return <form action={action} className="auth-fields form-stack">
     <Fragment key={state?.attempt ?? 0}>
       {state && <Notice query={{ error: state.error }} />}
-      {signup && <label>Full name<input name="display_name" autoComplete="name" defaultValue={state?.fields.displayName} minLength={2} maxLength={80} required /></label>}
-      <label>Work email<input type="email" name="email" autoComplete={signup ? 'email' : 'username'} defaultValue={state?.fields.email} required /></label>
-      <div className="field">
-        <label htmlFor="auth-password">Password</label>
-        <input type="password" id="auth-password" name="password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 8 : undefined} maxLength={72} aria-describedby={signup ? 'signup-password-hint' : undefined} required />
-        {signup && <span className="field-hint" id="signup-password-hint">Use 8 to 72 characters.</span>}
-      </div>
+      {signup && <label><span>Full name</span><input name="display_name" autoComplete="name" placeholder="Enter your full name" defaultValue={state?.fields.displayName} minLength={2} maxLength={80} required /></label>}
+      <label><span>Work email</span><input type="email" name="email" autoComplete={signup ? 'email' : 'username'} placeholder="Enter your email" defaultValue={state?.fields.email} required /></label>
+      <PasswordField signup={signup} />
     </Fragment>
     <Submit label={signup ? 'Create account' : 'Sign in'} pendingLabel={signup ? 'Creating account…' : 'Signing in…'} />
   </form>;

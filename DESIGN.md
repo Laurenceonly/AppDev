@@ -1,65 +1,96 @@
 ---
 name: StaffDesk
-description: "A cobalt light workspace for staff assignments and leave decisions."
+description: "A premium workspace in the Paco amber and brown palette."
 colors:
-  ink: "#141b2d"
-  muted: "#536078"
-  brand: "#3155d9"
-  brand-strong: "#2442b8"
-  brand-soft: "#edf2ff"
-  navigation: "#f8fafe"
-  navigation-text: "#536078"
-  navigation-rule: "#e2e7f0"
-  navigation-active: "#edf2ff"
-  navigation-focus: "#3155d9"
-  canvas: "#f4f6fb"
-  surface: "#ffffff"
-  surface-hover: "#f5f7fd"
-  line: "#e2e7f0"
-  input-line: "#8290aa"
-  focus: "#3155d9"
-  success: "#2442b8"
-  success-bg: "#edf2ff"
-  warning: "#775210"
-  warning-bg: "#fff3d8"
-  danger: "#932947"
-  danger-bg: "#fcecf1"
-  scrim: "rgb(20 27 45 / 38%)"
+  paco-50: "#fcf9ee"
+  paco-100: "#f7edce"
+  paco-200: "#eed999"
+  paco-300: "#e5c164"
+  paco-400: "#dfab40"
+  paco-500: "#d68e2a"
+  paco-600: "#bd6d22"
+  paco-700: "#9e501f"
+  paco-800: "#813f1f"
+  paco-900: "#6a351d"
+  paco-950: "#3e1b0c"
+  ink: "#3e1b0c"
+  muted: "#6a351d"
+  brand: "#9e501f"
+  brand-strong: "#813f1f"
+  brand-soft: "#f7edce"
+  navigation: "#fcf9ee"
+  navigation-text: "#813f1f"
+  navigation-rule: "#eed999"
+  navigation-active: "#f7edce"
+  navigation-focus: "#9e501f"
+  canvas: "#fcf9ee"
+  surface: "#fffdf9"
+  surface-hover: "#fcf9ee"
+  line: "#f7edce"
+  input-line: "#bd6d22"
+  focus: "#9e501f"
+  success: "#28614b"
+  success-bg: "#e9f4ed"
+  warning: "#6a351d"
+  warning-bg: "#f7edce"
+  danger: "#9b3540"
+  danger-bg: "#fcebed"
+  scrim: "rgb(62 27 12 / 42%)"
 typography:
   headline:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 2.8vw, 2rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-.035em"
   title:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 650
     lineHeight: 1.5
   body:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: ".9375rem"
     fontWeight: 650
     lineHeight: 1.5
   action:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: ".9375rem"
     fontWeight: 650
     lineHeight: 1.35
   status:
-    fontFamily: "Segoe UI, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
     fontSize: ".8125rem"
     fontWeight: 650
     lineHeight: 1.4
+  small:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
+    fontSize: ".875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  brand:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 720
+    lineHeight: 1.25
+  section:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 650
+    lineHeight: 1.35
+  stat:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 650
+    lineHeight: 1.1
 rounded:
-  surface: "8px"
-  card: "12px"
+  surface: "10px"
+  card: "16px"
 spacing:
   space-1: ".25rem"
   space-2: ".5rem"
@@ -134,9 +165,8 @@ components:
     rounded: "{rounded.card}"
   authentication-panel:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.card}"
-    padding: "1.5rem"
-    width: "min(100%, 27rem)"
+    rounded: "24px"
+    width: "min(100%, 68rem)"
   confirmation-dialog:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -149,31 +179,31 @@ components:
 
 ## Overview
 
-StaffDesk is a light workspace for employee leave and staff administration. The slate text, cobalt actions, cool gray canvas, and compact navigation keep requests and decisions easy to find.
+StaffDesk is a premium light workspace for employee leave and staff administration. Warm neutral surfaces, charcoal text, and restrained amber actions create a composed interface while keeping records and decisions easy to scan. Use the supplied transparent S logo in authentication, workspace navigation, and browser/app icons. The authentication brand panel shows the supplied office desk photo in full color without overlay copy.
 
 ## Colors
 
-Use cobalt for primary actions and keyboard focus. Use soft cobalt for the selected record and current navigation. White cards sit on a cool gray canvas with fine dividers. Pair Pending with amber, Approved with blue, and Declined with rose. Each status has a written label.
+Use Paco 700 for primary actions, links, and keyboard focus; use Paco 800 for hover states. Use Paco 50 and 100 for the canvas, navigation, and selection. Use the middle amber tones for small emphasis and brand details, with Paco 900 and 950 for readable text. Warm white cards sit on the ivory canvas with fine dividers. Pair Pending with Paco 900 on Paco 100, Approved with green, and Declined with rose. Each status has a written label.
 
 ## Typography
 
-Use Segoe UI with system sans-serif fallbacks. Page and authentication titles are 28–32 px and bold. Panel headings are 18–19 px and semibold. Body text is 14–16 px. Dates, durations, and secondary labels are 13 px, with tabular numerals for dates and durations.
+Use the Apple system font stack with Segoe UI and system sans-serif fallbacks in the workspace. Authentication uses locally installed Arial to match the supplied reference's compact sans-serif hierarchy; use a small bold heading, 13 px supporting copy, and restrained placeholders. Page titles are 28–32 px and bold. Panel headings are 18–19 px and semibold. Body text is 14–16 px. Dates, durations, and secondary labels are 13 px, with tabular numerals for dates and durations.
 
 ## Layout
 
-Use the 4 px spacing grid. Align the page title and primary action. Cap workspace content at 75rem. At 70rem and wider, put the request table and selected details on one bordered surface with a vertical divider. Mark the selected record with a cobalt edge and tint. When space is tighter, use a full-width list and open details on the dedicated route. At 48rem and below, the 13rem rail becomes top navigation. At 36rem and below, place dates and duration beneath the record title and keep the status visible beside the title.
+Use the 4 px spacing grid. Align the page title and primary action. Cap workspace content at 75rem. Authentication uses a roomy split white form and full-color desk photo on desktop with a 90vw card capped at 88rem; stack the photo above the form at 48rem and below. Keep the form column at 20rem maximum on desktop. At 70rem and wider, put the request table and selected details on one bordered surface with a vertical divider. Mark the selected record with an amber tint. When space is tighter, use a full-width list and open details on the dedicated route. At 48rem and below, the 13rem rail becomes a compact header with a menu button and accessible navigation panel. At 36rem and below, place dates and duration beneath the record title and keep the status visible beside the title.
 
 ## Elevation & Depth
 
-Group related information on white surfaces with one-pixel borders. Use a subtle cool tint for table headers, the leave schedule, and recorded decisions. Give the reason for leave its own heading and separate the actions with a divider. Use a dim slate backdrop for confirmations.
+Group related information on warm white surfaces with one-pixel borders. Use a subtle warm tint for table headers, the leave schedule, and recorded decisions. Give the reason for leave its own heading and separate the actions with a divider. Use a dim slate backdrop for confirmations.
 
 ## Shapes
 
-Use 12 px corners for cards and dialogs. Controls and status labels use 8 px corners.
+Use 16 px corners for cards and dialogs. Controls and status labels use 10 px corners.
 
 ## Components
 
-Use a filled cobalt button for the main action and outlined buttons for alternatives. Confirm destructive actions in a native dialog with Cancel first and a filled rose action. Keep tap targets at least 44 px. Draw a visible focus outline for fields and links. Place date errors next to the end date. Keep feedback motion brief and respect reduced-motion preferences.
+Use a filled amber button for the main action and outlined buttons for alternatives. Confirm destructive actions in a native dialog with Cancel first and a filled rose action. Keep tap targets at least 44 px. Draw a visible focus outline for fields and links. Place date errors next to the end date. Keep feedback motion brief and respect reduced-motion preferences.
 
 ## Do's and Don'ts
 
