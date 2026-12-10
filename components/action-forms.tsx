@@ -7,22 +7,26 @@ import { Submit } from './submit';
 import { Notice } from './ui';
 import { jobTitlesForDepartment } from '@/lib/job-titles';
 
-function PasswordField({ signup }: { signup: boolean }) {
-  const [password, setPassword] = useState('');
-  const [visible, setVisible] = useState(false);
+function PasswordStrength({ password, id }: { password: string; id: string }) {
   const types = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter((pattern) => pattern.test(password)).length;
   const level = password.length < 8 ? 1 : password.length >= 12 && types >= 3 ? 3 : password.length >= 10 && types >= 2 ? 2 : 1;
   const label = level === 3 ? 'Strong' : level === 2 ? 'Fair' : 'Weak';
 
+  return <div id={id} className="password-feedback" aria-live="polite">
+    {password ? <><div className={`password-meter level-${level}`} aria-hidden="true"><span /><span /><span /></div><span>Password strength: {label}{password.length < 8 ? ' · At least 8 characters required' : ''}</span></> : <span className="auth-visually-hidden">Password must be 8 to 72 characters.</span>}
+  </div>;
+}
+
+function PasswordField({ signup }: { signup: boolean }) {
+  const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
   return <div className="field">
     <label htmlFor="auth-password">Password</label>
     <div className="password-input">
       <input type={visible ? 'text' : 'password'} id="auth-password" name="password" placeholder="Password" autoComplete={signup ? 'new-password' : 'current-password'} minLength={signup ? 8 : undefined} maxLength={72} aria-describedby={signup ? 'signup-password-hint' : undefined} value={password} onChange={(event) => setPassword(event.target.value)} required />
       <button type="button" className="password-toggle" aria-label={visible ? 'Hide password' : 'Show password'} aria-controls="auth-password" onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}</button>
     </div>
-    {signup && <div id="signup-password-hint" className="password-feedback">
-      {password ? <><div className={`password-meter level-${level}`} aria-hidden="true"><span /><span /><span /></div><span>Password strength: {label}{password.length < 8 ? ' · At least 8 characters required' : ''}</span></> : <span className="auth-visually-hidden">Password must be 8 to 72 characters.</span>}
-    </div>}
+    {signup && <PasswordStrength password={password} id="signup-password-hint" />}
   </div>;
 }
 
@@ -66,12 +70,12 @@ export function ProfileForm({ displayName }: { displayName: string }) {
 
 export function ChangePasswordForm() {
   const [state, action] = useActionState(changePassword, null);
+  const [password, setPassword] = useState('');
   return <form action={action} className="form-stack">
     {state && <Notice query={{ error: state.error }} />}
     <label>Current password<input type="password" name="current_password" autoComplete="current-password" required /></label>
-    <label>New password<input type="password" name="new_password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
+    <div className="field"><label htmlFor="new-password">New password</label><input id="new-password" type="password" name="new_password" autoComplete="new-password" minLength={8} maxLength={72} aria-describedby="new-password-strength" value={password} onChange={(event) => setPassword(event.target.value)} required /><PasswordStrength password={password} id="new-password-strength" /></div>
     <label>Confirm new password<input type="password" name="confirm_password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
-    <p className="field-hint">Use 8 to 72 characters.</p>
     <div className="form-footer"><Submit label="Change password" pendingLabel="Updating…" /></div>
   </form>;
 }
