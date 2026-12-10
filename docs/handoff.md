@@ -16,6 +16,8 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Refined confirmation dialog typography, spacing and shadow, and added sign-out explanation. TypeScript passed; visual review pending. |
+| 2026-12-11 | Hid page and confirmation-dialog scrollbars while retaining scrolling. Sidebar and mobile navigation scrollbars were already hidden. Browser review remains pending. |
 | 2026-12-11 | Inset select arrows and expandable-record chevrons from their right edges; visual browser review is pending. |
 | 2026-12-11 | Replaced mobile dropdown navigation with a left-side sliding drawer and left menu button, with close button, backdrop, Escape support and reduced-motion handling. Simplified mobile page spacing and full-width primary page actions. TypeScript passed; signed-in phone and keyboard interaction review remains pending. |
 | 2026-12-11 | Hid the sidebar scrollbar while retaining scrolling, added reduced-motion-aware page and mobile menu fades, and added confirmation dialogs to sign-out and save/submit actions. Password strength now has a visible prompt before typing. TypeScript passed; signed-in interaction and responsive visual checks remain pending. |
