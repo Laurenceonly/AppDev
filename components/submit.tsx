@@ -1,10 +1,39 @@
 'use client';
 
+import { useId, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 
-export function Submit({ label, className = 'button primary', confirm }: { label: string; className?: string; confirm?: string }) {
+export function Submit({ label, className = 'button primary', confirm, pendingLabel = 'Working…' }: {
+  label: string;
+  className?: string;
+  confirm?: string;
+  pendingLabel?: string;
+}) {
   const { pending } = useFormStatus();
-  return <button className={className} disabled={pending} type="submit" onClick={(event) => {
-    if (confirm && !window.confirm(confirm)) event.preventDefault();
-  }}>{pending ? 'Working…' : label}</button>;
+  const button = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  return <>
+    <button ref={button} className={className} disabled={pending} aria-busy={pending || undefined} aria-haspopup={confirm ? 'dialog' : undefined} type="submit" onClick={(event) => {
+      if (!confirm) return;
+      event.preventDefault();
+      dialog.current?.showModal();
+    }}>
+      <span className="submit-label">
+        <span aria-hidden={pending}>{label}</span>
+        <span aria-hidden={!pending}>{pendingLabel}</span>
+      </span>
+    </button>
+    {confirm && <dialog className="confirm-dialog" ref={dialog} aria-labelledby={titleId}>
+      <h2 id={titleId}>{confirm}</h2>
+      <div className="form-footer">
+        <button type="button" className="button secondary" onClick={() => dialog.current?.close()}>Cancel</button>
+        <button type="button" className={className} onClick={() => {
+          dialog.current?.close();
+          const submitter = button.current;
+          if (submitter) submitter.form?.requestSubmit(submitter);
+        }}>{label}</button>
+      </div>
+    </dialog>}
+  </>;
 }

@@ -15,6 +15,8 @@ export default async function EditLeave({ params, searchParams }: { params: Prom
   if (error) throw new Error('Request could not be loaded');
   if (!entry) notFound();
   if (entry.status !== 'pending') redirect(`/workspace/leave/${entry.id}?error=changed`);
-  return <><PageHeading title="Edit leave request" description="Update the request before HR makes a decision." />
+  return <><Link className="back-link" href={`/workspace/leave/${entry.id}`}>Request details</Link>
+    <PageHeading title="Edit leave request" description="Update the request before HR makes a decision." />
     <Notice query={await searchParams} /><LeaveForm entry={entry} /></>;
 }
+import Link from 'next/link';

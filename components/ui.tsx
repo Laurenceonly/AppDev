@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { BadgeCheck, CalendarDays, Clock3, Layers3, XCircle } from 'lucide-react';
-import { dateLabel, leaveDays, type LeaveRequest, type LeaveStatus } from '@/lib/leave';
+import { ChevronDown, ChevronRight, Layers3, Plus } from 'lucide-react';
+import { dateLabel, leaveDays, leaveStatusLabels, leaveStatuses, type LeaveListEntry, type LeaveStatus } from '@/lib/leave';
 
 const errors: Record<string, string> = {
   setup: 'Connect a Supabase project to enable accounts and records.',
@@ -46,31 +46,58 @@ export function Brand() {
   return <span className="brand"><span className="brand-mark"><Layers3 size={20} aria-hidden="true" /></span>StaffDesk</span>;
 }
 
-export function PageHeading({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
-  return <header className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{action}</header>;
+export function PageHeading({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
+  return <header className="page-heading"><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{action}</header>;
 }
 
-const statusIcons = { pending: Clock3, approved: BadgeCheck, declined: XCircle };
+export function RequestLeaveLink() {
+  return <Link className="button primary" href="/workspace/leave/new"><Plus size={17} aria-hidden="true" />Request leave</Link>;
+}
 
 export function Status({ value }: { value: LeaveStatus }) {
-  const Icon = statusIcons[value];
-  return <span className={`status ${value}`}><Icon size={14} aria-hidden="true" />{value}</span>;
+  return <span className={`status ${value}`}>{leaveStatusLabels[value]}</span>;
 }
 
-export function Empty({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
-  return <div className="empty"><span className="empty-icon"><CalendarDays size={22} aria-hidden="true" /></span><h3>{title}</h3><p>{description}</p>{action}</div>;
+export function Empty({ title, description, heading: Heading = 'h2' }: { title: string; description: string; heading?: 'h2' | 'h3' }) {
+  return <div className="empty"><Heading>{title}</Heading><p>{description}</p></div>;
 }
 
-export function LeaveList({ entries, names }: { entries: LeaveRequest[]; names?: Map<string, string> }) {
-  return <ul className="leave-list">{entries.map((entry) => (
-    <li key={entry.id}>
-      <Link href={`/workspace/leave/${entry.id}`} className="leave-row">
-        <span className="row-icon"><CalendarDays size={18} aria-hidden="true" /></span>
+export function LeaveFilters({ path, current, includeAll = false }: { path: string; current?: LeaveStatus; includeAll?: boolean }) {
+  const filters = includeAll ? ['all', ...leaveStatuses] as const : leaveStatuses;
+  return <nav className="filters" aria-label="Filter by status">{filters.map((status) => (
+    <Link key={status} href={status === 'all' ? path : `${path}?status=${status}`}
+      aria-current={(current ?? 'all') === status ? 'page' : undefined}>{status === 'all' ? 'All requests' : leaveStatusLabels[status]}</Link>
+  ))}</nav>;
+}
+
+export function RecordSummary({ children, action }: { children: ReactNode; action: string }) {
+  return <summary>{children}<span className="expand-label">{action}<ChevronDown size={16} aria-hidden="true" /></span></summary>;
+}
+
+export function LeaveList({ entries, names, selection }: {
+  entries: LeaveListEntry[];
+  names?: Map<string, string>;
+  selection?: { path: string; id: string; status?: LeaveStatus };
+}) {
+  return <>
+    <div className="leave-columns" aria-hidden="true">
+      <span>{names ? 'Employee' : 'Request'}</span><span>Dates</span><span>Duration</span><span>Status</span>
+    </div>
+    <ul className="leave-list">{entries.map((entry) => {
+      const days = leaveDays(entry.start_date, entry.end_date);
+      const content = <>
         <span className="row-title"><strong>{names ? names.get(entry.employee_id) ?? 'Staff member' : entry.leave_type}</strong>
-          <span>{names ? `${entry.leave_type} · ` : ''}{dateLabel(entry.start_date)}{entry.start_date !== entry.end_date && ` to ${dateLabel(entry.end_date)}`}</span></span>
-        <span className="row-duration">{leaveDays(entry.start_date, entry.end_date)} {entry.start_date === entry.end_date ? 'day' : 'days'}</span>
+          {names && <span>{entry.leave_type}</span>}</span>
+        <span className="row-dates">{dateLabel(entry.start_date)}{entry.start_date !== entry.end_date && ` to ${dateLabel(entry.end_date)}`}</span>
+        <span className="row-duration">{days} {days === 1 ? 'day' : 'days'}</span>
         <Status value={entry.status} />
-      </Link>
-    </li>
-  ))}</ul>;
+        <ChevronRight className="row-arrow" size={16} aria-hidden="true" />
+      </>;
+      return <li key={entry.id}>
+        <Link href={`/workspace/leave/${entry.id}`} className={selection ? 'leave-row leave-row-page' : 'leave-row'} prefetch={false}>{content}</Link>
+        {selection && <Link href={{ pathname: selection.path, query: { ...(selection.status && { status: selection.status }), request: entry.id } }}
+          className="leave-row leave-row-preview" prefetch={false} scroll={false} aria-current={selection.id === entry.id ? 'true' : undefined}>{content}</Link>}
+      </li>;
+    })}</ul>
+  </>;
 }

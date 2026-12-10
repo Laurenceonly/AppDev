@@ -10,6 +10,15 @@ const profilePath = '/workspace/profile';
 const directoryPath = '/workspace/directory';
 const reviewPath = '/workspace/review';
 
+export type FormFeedback<Fields> = { attempt: number; fields: Fields; error: string };
+export type AuthFields = { email: string; displayName: string };
+export type NameFields = { name: string };
+export type AssignmentFields = { departmentId: string; jobTitle: string };
+
+function invalidForm<Fields>(previous: FormFeedback<Fields> | null, fields: Fields, error: string): FormFeedback<Fields> {
+  return { attempt: (previous?.attempt ?? 0) + 1, fields, error };
+}
+
 function result(path: string, kind: 'error' | 'ok', message: string): never {
   redirect(`${path}?${new URLSearchParams({ [kind]: message })}`);
 }
@@ -31,23 +40,25 @@ function validDate(value: string) {
     && new Date(value).toISOString().slice(0, 10) === value;
 }
 
-export async function signIn(data: FormData) {
+export async function signIn(previous: FormFeedback<AuthFields> | null, data: FormData) {
   const db = await database();
-  const { error } = await db.auth.signInWithPassword({ email: input(data, 'email'), password: String(data.get('password') ?? '') });
-  if (error) result('/login', 'error', error.code === 'email_not_confirmed' ? 'unconfirmed' : 'login');
+  const email = input(data, 'email');
+  const { error } = await db.auth.signInWithPassword({ email, password: String(data.get('password') ?? '') });
+  if (error) return invalidForm(previous, { email, displayName: '' }, error.code === 'email_not_confirmed' ? 'unconfirmed' : 'login');
   redirect('/workspace');
 }
 
-export async function signUp(data: FormData) {
+export async function signUp(previous: FormFeedback<AuthFields> | null, data: FormData) {
   const db = await database();
   const displayName = input(data, 'display_name');
   const email = input(data, 'email');
+  const fields = { email, displayName };
   const password = String(data.get('password') ?? '');
   if (!validLength(displayName, 2, 80) || !validLength(password, 8, 72) || !email.includes('@')) {
-    result('/signup', 'error', 'invalid');
+    return invalidForm(previous, fields, 'invalid');
   }
   const { data: registration, error } = await db.auth.signUp({ email, password, options: { data: { display_name: displayName } } });
-  if (error) result('/signup', 'error', 'signup');
+  if (error) return invalidForm(previous, fields, 'signup');
   if (registration.session) redirect('/workspace');
   result('/login', 'ok', 'confirmation');
 }
@@ -104,19 +115,23 @@ export async function reviewLeave(data: FormData) {
   const decision = input(data, 'decision');
   if (!uuid(id) || !['approved', 'declined'].includes(decision)) result(reviewPath, 'error', 'review');
   const { error } = await db.rpc('review_leave', { request_id: id, decision });
+  if (input(data, 'return_to_queue') === 'true') {
+    if (error) redirect(`${reviewPath}?error=review&request=${id}`);
+    redirect(`${reviewPath}?status=${decision}&request=${id}&ok=${decision}`);
+  }
   if (error) result(`${leavePath}/${id}`, 'error', 'review');
   result(`${leavePath}/${id}`, 'ok', decision);
 }
 
-export async function saveDepartment(data: FormData) {
+export async function saveDepartment(previous: FormFeedback<NameFields> | null, data: FormData) {
   const { db } = await hrSession();
   const id = input(data, 'id');
   const name = input(data, 'name');
-  if (!validLength(name, 2, 70) || (id && !uuid(id))) result(departmentPath, 'error', 'invalid-department');
+  if (!validLength(name, 2, 70) || (id && !uuid(id))) return invalidForm(previous, { name }, 'invalid-department');
   const query = id ? db.from('departments').update({ name }).eq('id', id) : db.from('departments').insert({ name });
   const { data: saved, error } = await query.select('id').maybeSingle();
-  if (error?.code === '23505') result(departmentPath, 'error', 'duplicate');
-  if (error || !saved) result(departmentPath, 'error', 'save');
+  if (error?.code === '23505') return invalidForm(previous, { name }, 'duplicate');
+  if (error || !saved) return invalidForm(previous, { name }, 'save');
   result(departmentPath, 'ok', id ? 'department-updated' : 'department-added');
 }
 
@@ -130,25 +145,26 @@ export async function deleteDepartment(data: FormData) {
   result(departmentPath, 'ok', 'department-deleted');
 }
 
-export async function saveProfile(data: FormData) {
+export async function saveProfile(previous: FormFeedback<NameFields> | null, data: FormData) {
   const { db } = await session();
   const name = input(data, 'display_name');
-  if (!validLength(name, 2, 80)) result(profilePath, 'error', 'invalid-name');
+  if (!validLength(name, 2, 80)) return invalidForm(previous, { name }, 'invalid-name');
   const { error } = await db.rpc('rename_my_profile', { new_name: name });
-  if (error) result(profilePath, 'error', 'save');
+  if (error) return invalidForm(previous, { name }, 'save');
   result(profilePath, 'ok', 'profile-updated');
 }
 
-export async function assignStaff(data: FormData) {
+export async function assignStaff(previous: FormFeedback<AssignmentFields> | null, data: FormData) {
   const { db } = await hrSession();
   const id = input(data, 'id');
   const departmentId = input(data, 'department_id');
   const jobTitle = input(data, 'job_title');
+  const fields = { departmentId, jobTitle };
   if (!uuid(id) || (departmentId && !uuid(departmentId)) || (jobTitle && !validLength(jobTitle, 2, 80))) {
-    result(directoryPath, 'error', 'assignment');
+    return invalidForm(previous, fields, 'assignment');
   }
   const { data: saved, error } = await db.from('profiles').update({ department_id: departmentId || null, job_title: jobTitle || null })
     .eq('id', id).select('id').maybeSingle();
-  if (error || !saved) result(directoryPath, 'error', 'save');
+  if (error || !saved) return invalidForm(previous, fields, 'save');
   result(directoryPath, 'ok', 'assignment-updated');
 }
