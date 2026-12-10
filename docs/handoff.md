@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Added a show/hide password control to sign-in and sign-up. Review its keyboard and touch behavior in the browser. |
 | 2026-12-10 | Adapted workspace styling to the supplied dashboard references: neutral sidebar, white content, subtle separators, compact navigation labels, and a connected overview summary row. Existing data and routes are retained. Visual review on desktop and mobile remains pending. |
 | 2026-12-10 | Removed the authentication photo on mobile at the user's request; desktop retains the photo. |
 | 2026-12-10 | Applied user-supplied SF Pro Display files to StaffDesk with Inter fallback. Review font rendering on desktop and phone; confirm distribution rights before publishing. |

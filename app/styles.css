@@ -193,6 +193,10 @@ a { color: var(--brand); text-underline-offset: .18em; }
 .auth-form .auth-fields input { min-block-size: 48px; border-color: #d4d4d4; border-radius: 999px; background: #fff; color: #252525; caret-color: #414141; padding: var(--space-2) var(--space-4); font-size: 1rem; }
 .auth-form .auth-fields input::placeholder { color: #666; }
 .auth-form .auth-fields input:focus-visible { border-color: #555; outline-color: #555; }
+.password-input { position: relative; }
+.auth-form .auth-fields .password-input input { padding-inline-end: 3.5rem; }
+.password-toggle { position: absolute; inset-block: 0; inset-inline-end: .25rem; display: grid; place-items: center; inline-size: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #595959; cursor: pointer; }
+.password-toggle:hover { color: #1c1c1c; }
 .password-feedback { color: var(--muted); font-size: .75rem; line-height: 1.4; }
 .password-meter { display: flex; gap: 4px; margin-block: 4px 5px; }
 .password-meter span { flex: 1; height: 4px; border-radius: 2px; background: #e4e1dc; }
