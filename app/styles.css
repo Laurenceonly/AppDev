@@ -252,7 +252,7 @@ a { color: var(--brand); text-underline-offset: .18em; }
   color: var(--ink);
   min-block-size: 100svh;
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
 }
 
 .sidebar {
