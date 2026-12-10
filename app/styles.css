@@ -545,6 +545,13 @@ input:not([type="hidden"]), select, textarea {
 }
 
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+select {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2351545a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
 input[aria-invalid="true"] { border-color: var(--danger); }
 textarea { resize: vertical; }
 .field-hint { color: var(--muted); font-size: .875rem; font-weight: 400; }
@@ -582,7 +589,7 @@ textarea { resize: vertical; }
 .record summary:focus-visible { outline-offset: -2px; }
 .record[open] summary { background: var(--surface-hover); }
 .expand-label { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand); font-size: .875rem; font-weight: 650; }
-.expand-label svg { transition: transform 150ms var(--ease-out); }
+.expand-label svg { margin-inline-end: var(--space-1); transition: transform 150ms var(--ease-out); }
 .record[open] summary .expand-label svg { transform: rotate(180deg); }
 .record-form { padding: var(--space-4) var(--space-5); }
 .record-actions { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); }
