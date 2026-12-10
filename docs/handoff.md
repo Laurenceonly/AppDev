@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Returned account identity and sign-out to the sidebar. Added a profile-email migration that backfills and follows Auth email changes; local permission and synchronization tests and TypeScript passed. The live migration is not applied: browser access was unavailable. Signed-in layout review is pending. |
 | 2026-12-11 | Moved the account identity and sign-out into an upper-right account menu and added the sign-up password-strength meter to the profile password form. Signed-in desktop and mobile visual and interaction review is pending; real password changes remain unverified. |
 | 2026-12-11 | Matched the desktop profile boxes to the same height; stacked mobile sections retain natural heights. Visual review remains pending. |
 | 2026-12-11 | Added a short fade to the profile sections, disabled for reduced motion. Visual review is pending. |

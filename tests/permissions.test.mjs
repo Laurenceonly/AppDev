@@ -14,14 +14,22 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
   t.after(() => db.close());
   // Emulate the Auth-owned schema and role claims in local PostgreSQL.
   await db.exec(`create role authenticated; create role anon; create schema auth;
-    create table auth.users(id uuid primary key, raw_user_meta_data jsonb);
+    create table auth.users(id uuid primary key, raw_user_meta_data jsonb, email text);
     create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema auth to authenticated;`);
   await db.exec(await readFile(new URL('../supabase/migrations/202612070001_staffdesk.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../supabase/migrations/202612110001_prevent_hr_self_assignment.sql', import.meta.url), 'utf8'));
-  await db.query(`insert into auth.users values ($1, '{"display_name":"Alex Cruz","role":"hr"}'),
-    ($2, '{"display_name":"Morgan Reyes"}'), ($3, '{"display_name":"Jamie Tan"}')`, [employee, coworker, hr]);
+  await db.query(`insert into auth.users(id, raw_user_meta_data, email) values ($1, '{"display_name":"Alex Cruz","role":"hr"}', 'alex@example.test'),
+    ($2, '{"display_name":"Morgan Reyes"}', 'morgan@example.test'), ($3, '{"display_name":"Jamie Tan"}', 'jamie@example.test')`, [employee, coworker, hr]);
+  await db.exec(await readFile(new URL('../supabase/migrations/202612110002_profile_email.sql', import.meta.url), 'utf8'));
+  assert.equal((await db.query('select email from public.profiles where id = $1', [employee])).rows[0].email, 'alex@example.test');
+  await db.query("update auth.users set email = 'alex.new@example.test' where id = $1", [employee]);
+  assert.equal((await db.query('select email from public.profiles where id = $1', [employee])).rows[0].email, 'alex.new@example.test');
+  const newUser = '23b9c4b0-61e6-4006-8553-2eb3aaa35841';
+  await db.query("insert into auth.users(id, raw_user_meta_data, email) values ($1, '{}', 'new@example.test')", [newUser]);
+  assert.equal((await db.query('select email from public.profiles where id = $1', [newUser])).rows[0].email, 'new@example.test');
+  await db.query('delete from auth.users where id = $1', [newUser]);
   await db.query("update public.profiles set role = 'hr' where id = $1", [hr]);
 
   async function actAs(userId) {
@@ -40,6 +48,7 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
   await db.query("select public.rename_my_profile('Avery Cruz')");
   assert.equal((await db.query('select display_name from public.profiles')).rows[0].display_name, 'Avery Cruz');
   await assert.rejects(db.query("update public.profiles set role = 'hr'"), { code: '42501' });
+  await assert.rejects(db.query("update public.profiles set email = 'other@example.test'"), { code: '42501' });
   assert.equal((await db.query("update public.profiles set job_title = 'Coordinator' where id = $1", [employee])).affectedRows, 0);
   await assert.rejects(db.query("insert into public.departments(name) values ('Unauthorized')"), { code: '42501' });
   await assert.rejects(db.query(`insert into public.leave_requests (leave_type, start_date, end_date, reason, status)

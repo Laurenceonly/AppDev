@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Brand } from '@/components/ui';
 import { Navigation } from '@/components/navigation';
 
-export function MobileNavigation({ isHR }: { isHR: boolean }) {
+export function MobileNavigation({ isHR, account }: { isHR: boolean; account: ReactNode }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -32,6 +32,7 @@ export function MobileNavigation({ isHR }: { isHR: boolean }) {
     </div>
     <div className="mobile-panel" id="workspace-menu">
       <Navigation isHR={isHR} onNavigate={() => setOpen(false)} />
+      <div className="sidebar-account" onClick={(event) => { if ((event.target as HTMLElement).closest('a')) setOpen(false); }}>{account}</div>
     </div>
   </div>;
 }
