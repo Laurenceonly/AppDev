@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm your StaffDesk account</title>
+</head>
+<body style="margin:0;background:#f3f7f5;color:#162e2b;font-family:'Segoe UI',Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f7f5;">
+    <tr>
+      <td align="center" style="padding:24px 16px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #d9e4df;border-radius:14px;">
+          <tr>
+            <td style="padding:28px 24px;">
+              <p style="margin:0 0 20px;color:#126452;font-size:17px;font-weight:700;">StaffDesk</p>
+              <h1 style="margin:0 0 14px;font-size:28px;line-height:1.25;">Confirm your email address</h1>
+              <p style="margin:0 0 24px;font-size:16px;line-height:1.6;">Confirm your email address to finish setting up your StaffDesk account. Once confirmed, you can sign in to view your staff profile and manage your leave requests.</p>
+              <p style="margin:0 0 24px;">
+                <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email" style="display:inline-block;border-radius:8px;background:#126452;color:#ffffff;padding:12px 18px;font-size:16px;font-weight:700;line-height:1.5;text-decoration:none;">Confirm email address</a>
+              </p>
+              <p style="margin:0;border-top:1px solid #d9e4df;padding-top:16px;color:#526863;font-size:14px;line-height:1.6;">If you didn’t create a StaffDesk account, you can ignore this email.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
