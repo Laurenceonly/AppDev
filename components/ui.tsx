@@ -63,10 +63,10 @@ export function Empty({ title, description, heading: Heading = 'h2' }: { title: 
   return <div className="empty"><Heading>{title}</Heading><p>{description}</p></div>;
 }
 
-export function LeaveFilters({ path, current, includeAll = false }: { path: string; current?: LeaveStatus; includeAll?: boolean }) {
-  const filters = includeAll ? ['all', ...leaveStatuses] as const : leaveStatuses;
-  return <nav className="filters" aria-label="Filter by status">{filters.map((status) => (
-    <Link key={status} href={status === 'all' ? path : `${path}?status=${status}`}
+export function LeaveFilters({ path, current, includeAll = false, filters = {} }: { path: string; current?: LeaveStatus; includeAll?: boolean; filters?: Record<string, string> }) {
+  const statuses = includeAll ? ['all', ...leaveStatuses] as const : leaveStatuses;
+  return <nav className="filters" aria-label="Filter by status">{statuses.map((status) => (
+    <Link key={status} href={{ pathname: path, query: { ...filters, ...(status === 'all' ? {} : { status }) } }}
       aria-current={(current ?? 'all') === status ? 'page' : undefined}>{status === 'all' ? 'All requests' : leaveStatusLabels[status]}</Link>
   ))}</nav>;
 }
@@ -78,7 +78,7 @@ export function RecordSummary({ children, action }: { children: ReactNode; actio
 export function LeaveList({ entries, names, selection }: {
   entries: LeaveListEntry[];
   names?: Map<string, string>;
-  selection?: { path: string; id: string; status?: LeaveStatus };
+  selection?: { path: string; id: string; status?: LeaveStatus; filters?: Record<string, string> };
 }) {
   return <>
     <div className="leave-columns" aria-hidden="true">
@@ -96,7 +96,7 @@ export function LeaveList({ entries, names, selection }: {
       </>;
       return <li key={entry.id}>
         <Link href={`/workspace/leave/${entry.id}`} className={selection ? 'leave-row leave-row-page' : 'leave-row'} prefetch={false}>{content}</Link>
-        {selection && <Link href={{ pathname: selection.path, query: { ...(selection.status && { status: selection.status }), request: entry.id } }}
+        {selection && <Link href={{ pathname: selection.path, query: { ...selection.filters, ...(selection.status && { status: selection.status }), request: entry.id } }}
           className="leave-row leave-row-preview" prefetch={false} scroll={false} aria-current={selection.id === entry.id ? 'true' : undefined}>{content}</Link>}
       </li>;
     })}</ul>
