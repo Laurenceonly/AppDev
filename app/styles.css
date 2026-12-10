@@ -379,6 +379,11 @@ a { color: var(--brand); text-underline-offset: .18em; }
 }
 
 .sheet-heading h2 { font-size: 1.125rem; font-weight: 650; }
+.overview-subtitle { margin-block-start: var(--space-1); color: var(--muted); font-size: .875rem; }
+.overview-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-block-start: var(--space-6); }
+.overview-links a { display: grid; gap: var(--space-1); padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); font-weight: 650; text-decoration: none; }
+.overview-links a span { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.overview-links a:hover { background: var(--surface-hover); }
 .sheet-heading a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .9375rem; font-weight: 650; }
 
 .empty { display: grid; align-items: start; gap: var(--space-2); padding: var(--space-6) var(--space-5); }
@@ -537,6 +542,8 @@ textarea { resize: vertical; }
 .inline-form label { flex: 1 1 11rem; }
 .inline-form > .notice { flex: 1 0 100%; margin: 0; }
 .record + .record { border-block-start: 1px solid var(--line); }
+.own-assignment { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: 64px; padding: var(--space-3) var(--space-5); }
+.own-assignment-label { flex: none; color: var(--muted); font-size: .8125rem; }
 .record summary {
   display: flex;
   justify-content: space-between;
@@ -657,6 +664,7 @@ textarea { resize: vertical; }
   .row-title strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .row-arrow { display: none; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .overview-links { grid-template-columns: minmax(0, 1fr); }
   .summary { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stat { flex-direction: row; align-items: baseline; justify-content: space-between; padding: var(--space-3) var(--space-4); }
   .stat + .stat { border-inline-start: 0; border-block-start: 1px solid var(--line); }

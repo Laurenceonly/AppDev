@@ -5,6 +5,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { assignStaff, saveDepartment, saveProfile, signIn, signUp } from '@/app/actions';
 import { Submit } from './submit';
 import { Notice } from './ui';
+import { jobTitlesForDepartment } from '@/lib/job-titles';
 
 function PasswordField({ signup }: { signup: boolean }) {
   const [password, setPassword] = useState('');
@@ -68,15 +69,25 @@ export function AssignmentForm({ person, departments }: {
   departments: { id: string; name: string }[];
 }) {
   const [state, action] = useActionState(assignStaff, null);
+  const [departmentId, setDepartmentId] = useState(person.department_id ?? '');
+  const [jobTitle, setJobTitle] = useState(person.job_title ?? '');
+  const [customTitle, setCustomTitle] = useState('');
+  const titleOptions = jobTitlesForDepartment(departments.find((department) => department.id === departmentId)?.name);
   return <form className="form-stack record-form" action={action}>
     <input type="hidden" name="id" value={person.id} />
     <Fragment key={state?.attempt ?? 0}>
       {state && <Notice query={{ error: state.error }} />}
       <div className="field-grid">
-        <label>Department<select name="department_id" defaultValue={state?.fields.departmentId ?? person.department_id ?? ''}>
+        <label>Department<select name="department_id" value={departmentId} onChange={(event) => setDepartmentId(event.target.value)}>
           <option value="">Unassigned</option>{departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
         </select></label>
-        <label>Job title<input name="job_title" defaultValue={state?.fields.jobTitle ?? person.job_title ?? ''} minLength={2} maxLength={80} /></label>
+        <label>Job title<select name={jobTitle === '__custom__' ? undefined : 'job_title'} value={jobTitle} onChange={(event) => setJobTitle(event.target.value)}>
+          <option value="">Unassigned</option>
+          {jobTitle && jobTitle !== '__custom__' && !titleOptions.includes(jobTitle) && <option value={jobTitle}>{jobTitle} (current)</option>}
+          {titleOptions.map((title) => <option key={title} value={title}>{title}</option>)}
+          <option value="__custom__">Custom job title…</option>
+        </select></label>
+        {jobTitle === '__custom__' && <label>Custom job title<input name="job_title" value={customTitle} onChange={(event) => setCustomTitle(event.target.value)} minLength={2} maxLength={80} required /></label>}
       </div>
     </Fragment>
     <div className="form-footer"><Submit label="Save assignment" pendingLabel="Saving…" /></div>

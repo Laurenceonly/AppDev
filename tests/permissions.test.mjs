@@ -19,6 +19,7 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema auth to authenticated;`);
   await db.exec(await readFile(new URL('../supabase/migrations/202612070001_staffdesk.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../supabase/migrations/202612110001_prevent_hr_self_assignment.sql', import.meta.url), 'utf8'));
   await db.query(`insert into auth.users values ($1, '{"display_name":"Alex Cruz","role":"hr"}'),
     ($2, '{"display_name":"Morgan Reyes"}'), ($3, '{"display_name":"Jamie Tan"}')`, [employee, coworker, hr]);
   await db.query("update public.profiles set role = 'hr' where id = $1", [hr]);
@@ -88,6 +89,7 @@ test('StaffDesk migration enforces the employee and HR workflows', async (t) => 
   assert.ok(declined.reviewed_at instanceof Date && Number.isFinite(declined.reviewed_at.valueOf()));
 
   const department = (await db.query("insert into public.departments(name) values ('Finance') returning id")).rows[0].id;
+  assert.equal((await db.query("update public.profiles set job_title = 'Director', department_id = $1 where id = $2", [department, hr])).affectedRows, 0);
   await db.query("update public.departments set name = 'Finance and Accounting' where id = $1", [department]);
   await assert.rejects(db.query('update public.profiles set department_id = $1 where id = $2', [hr, employee]), { code: '23503' });
   await db.query("update public.profiles set department_id = $1, job_title = 'Coordinator' where id = $2", [department, employee]);

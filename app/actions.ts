@@ -155,12 +155,12 @@ export async function saveProfile(previous: FormFeedback<NameFields> | null, dat
 }
 
 export async function assignStaff(previous: FormFeedback<AssignmentFields> | null, data: FormData) {
-  const { db } = await hrSession();
+  const { db, profile } = await hrSession();
   const id = input(data, 'id');
   const departmentId = input(data, 'department_id');
   const jobTitle = input(data, 'job_title');
   const fields = { departmentId, jobTitle };
-  if (!uuid(id) || (departmentId && !uuid(departmentId)) || (jobTitle && !validLength(jobTitle, 2, 80))) {
+  if (!uuid(id) || id === profile.id || (departmentId && !uuid(departmentId)) || (jobTitle && !validLength(jobTitle, 2, 80))) {
     return invalidForm(previous, fields, 'assignment');
   }
   const { data: saved, error } = await db.from('profiles').update({ department_id: departmentId || null, job_title: jobTitle || null })
