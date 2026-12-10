@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Matched the desktop profile boxes to the same height; stacked mobile sections retain natural heights. Visual review remains pending. |
 | 2026-12-11 | Added a short fade to the profile sections, disabled for reduced motion. Visual review is pending. |
 | 2026-12-11 | Centered the sidebar account name and role along with the sign-out action; visual review is pending. |
 | 2026-12-11 | Added separate profile-details and change-password sections. Password changes verify the current password with Supabase and require matching 8–72 character entries. TypeScript and the database permission test passed. A real password change and responsive layout have not been verified; review with a disposable account before deployment. |
