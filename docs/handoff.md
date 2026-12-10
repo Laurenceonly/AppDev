@@ -51,6 +51,8 @@ The cobalt light redesign is available at [the local sign-in page](http://127.0.
 | 2026-12-10 | Audited the final exam announcement, original guidelines PDF, official scope form and prepared draft, source, and deliverables. GitHub and Vercel sign-in returned HTTP 200. GitHub main is at `1622a63`. TypeScript and the PostgreSQL permission test passed. Updated the submission checklist with the outstanding scope confirmation, LMS evidence, live signup check, ChatGPT record, recording, and unpublished local changes. |
 | 2026-12-10 | Rechecked the light redesign before grouping the release commits. The production build, TypeScript check, and PostgreSQL permission test passed. |
 | 2026-12-10 | Pushed five focused commits to GitHub main through `1b39767`. Vercel reported a successful deployment for that commit, and the public sign-in page served the new cobalt stylesheet. Use the deployed app for the presentation. Fresh signup email delivery still needs verification. |
+| 2026-12-10 | Prepared a local UI revision for review. My leave and Leave review put the list and selection on a shared surface, distinguish the selected row, and group the schedule, reason, and actions. The production build, TypeScript check, PostgreSQL test, and 77 Chromium layout checks passed during this revision. A final local check verified the desktop selection and mobile detail route. |
+| 2026-12-10 | Updated the project scope Markdown with copy-ready official form answers, the Section X presentation order, and the evidence to demonstrate. |
 
 ## Files to reopen
 
