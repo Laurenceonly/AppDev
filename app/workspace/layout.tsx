@@ -14,7 +14,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
           <span className="avatar" aria-hidden="true">{profile.display_name.trim().slice(0, 1).toUpperCase()}</span>
           <span className="identity-copy"><strong>{profile.display_name}</strong><span>{profile.role === 'hr' ? 'HR administrator' : 'Employee'}</span></span>
         </Link>
-        <form action={signOut}><Submit label="Sign out" pendingLabel="Signing out…" className="button account-signout" /></form>
+        <form action={signOut}><Submit label="Sign out" pendingLabel="Signing out…" className="button account-signout" confirm="Sign out of StaffDesk?" /></form>
       </>} />
     </aside>
     <main id="main" tabIndex={-1} className="workspace-content">{children}</main>

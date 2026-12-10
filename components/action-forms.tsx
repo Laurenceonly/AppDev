@@ -7,13 +7,13 @@ import { Submit } from './submit';
 import { Notice } from './ui';
 import { jobTitlesForDepartment } from '@/lib/job-titles';
 
-function PasswordStrength({ password, id }: { password: string; id: string }) {
+function PasswordStrength({ password, id, showPrompt = false }: { password: string; id: string; showPrompt?: boolean }) {
   const types = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter((pattern) => pattern.test(password)).length;
   const level = password.length < 8 ? 1 : password.length >= 12 && types >= 3 ? 3 : password.length >= 10 && types >= 2 ? 2 : 1;
   const label = level === 3 ? 'Strong' : level === 2 ? 'Fair' : 'Weak';
 
   return <div id={id} className="password-feedback" aria-live="polite">
-    {password ? <><div className={`password-meter level-${level}`} aria-hidden="true"><span /><span /><span /></div><span>Password strength: {label}{password.length < 8 ? ' · At least 8 characters required' : ''}</span></> : <span className="auth-visually-hidden">Password must be 8 to 72 characters.</span>}
+    {password ? <><div className={`password-meter level-${level}`} aria-hidden="true"><span /><span /><span /></div><span>Password strength: {label}{password.length < 8 ? ' · At least 8 characters required' : ''}</span></> : <span className={showPrompt ? undefined : 'auth-visually-hidden'}>{showPrompt ? 'Password strength will appear as you type.' : 'Password must be 8 to 72 characters.'}</span>}
   </div>;
 }
 
@@ -53,7 +53,7 @@ export function DepartmentForm({ department }: { department?: { id: string; name
         <input name="name" defaultValue={state?.fields.name ?? department?.name} minLength={2} maxLength={70} required />
       </label>
     </Fragment>
-    <Submit label={department ? 'Save name' : 'Add department'} pendingLabel={department ? 'Saving…' : 'Adding…'} className={department ? 'button secondary' : undefined} />
+    <Submit label={department ? 'Save name' : 'Add department'} pendingLabel={department ? 'Saving…' : 'Adding…'} className={department ? 'button secondary' : undefined} confirm={department ? 'Save this department name?' : 'Add this department?'} />
   </form>;
 }
 
@@ -64,7 +64,7 @@ export function ProfileForm({ displayName }: { displayName: string }) {
       {state && <Notice query={{ error: state.error }} />}
       <label>Display name<input name="display_name" defaultValue={state?.fields.name ?? displayName} minLength={2} maxLength={80} required /></label>
     </Fragment>
-    <div className="form-footer"><Submit label="Save profile" pendingLabel="Saving…" /></div>
+    <div className="form-footer"><Submit label="Save profile" pendingLabel="Saving…" confirm="Save changes to your profile?" /></div>
   </form>;
 }
 
@@ -74,9 +74,9 @@ export function ChangePasswordForm() {
   return <form action={action} className="form-stack">
     {state && <Notice query={{ error: state.error }} />}
     <label>Current password<input type="password" name="current_password" autoComplete="current-password" required /></label>
-    <div className="field"><label htmlFor="new-password">New password</label><input id="new-password" type="password" name="new_password" autoComplete="new-password" minLength={8} maxLength={72} aria-describedby="new-password-strength" value={password} onChange={(event) => setPassword(event.target.value)} required /><PasswordStrength password={password} id="new-password-strength" /></div>
+    <div className="field"><label htmlFor="new-password">New password</label><input id="new-password" type="password" name="new_password" autoComplete="new-password" minLength={8} maxLength={72} aria-describedby="new-password-strength" value={password} onChange={(event) => setPassword(event.target.value)} required /><PasswordStrength password={password} id="new-password-strength" showPrompt /></div>
     <label>Confirm new password<input type="password" name="confirm_password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
-    <div className="form-footer"><Submit label="Change password" pendingLabel="Updating…" /></div>
+    <div className="form-footer"><Submit label="Change password" pendingLabel="Updating…" confirm="Change your password?" /></div>
   </form>;
 }
 
@@ -106,6 +106,6 @@ export function AssignmentForm({ person, departments }: {
         {jobTitle === '__custom__' && <label>Custom job title<input name="job_title" value={customTitle} onChange={(event) => setCustomTitle(event.target.value)} minLength={2} maxLength={80} required /></label>}
       </div>
     </Fragment>
-    <div className="form-footer"><Submit label="Save assignment" pendingLabel="Saving…" /></div>
+    <div className="form-footer"><Submit label="Save assignment" pendingLabel="Saving…" confirm="Save this staff assignment?" /></div>
   </form>;
 }

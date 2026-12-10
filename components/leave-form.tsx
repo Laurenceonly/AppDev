@@ -36,6 +36,6 @@ export function LeaveForm({ entry }: { entry?: Pick<LeaveRequest, 'id' | 'leave_
       </div>
     </Fragment>
     <div className="form-footer"><Link className="button secondary" href={entry ? `/workspace/leave/${entry.id}` : '/workspace/leave'}>Cancel</Link>
-      <Submit label={entry ? 'Save changes' : 'Submit request'} pendingLabel={entry ? 'Saving…' : 'Submitting…'} /></div>
+      <Submit label={entry ? 'Save changes' : 'Submit request'} pendingLabel={entry ? 'Saving…' : 'Submitting…'} confirm={entry ? 'Save changes to this leave request?' : 'Submit this leave request?'} /></div>
   </form>;
 }

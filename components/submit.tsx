@@ -17,6 +17,7 @@ export function Submit({ label, className = 'button primary', confirm, pendingLa
     <button ref={button} className={className} disabled={pending} aria-busy={pending || undefined} aria-haspopup={confirm ? 'dialog' : undefined} type="submit" onClick={(event) => {
       if (!confirm) return;
       event.preventDefault();
+      if (!event.currentTarget.form?.reportValidity()) return;
       dialog.current?.showModal();
     }}>
       <span className="submit-label">
@@ -28,7 +29,7 @@ export function Submit({ label, className = 'button primary', confirm, pendingLa
       <h2 id={titleId}>{confirm}</h2>
       <div className="form-footer">
         <button type="button" className="button secondary" onClick={() => dialog.current?.close()}>Cancel</button>
-        <button type="button" className={className} onClick={() => {
+        <button type="button" className={className.includes('danger') ? 'button danger' : 'button primary'} onClick={() => {
           dialog.current?.close();
           const submitter = button.current;
           if (submitter) submitter.form?.requestSubmit(submitter);
