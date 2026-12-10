@@ -50,6 +50,7 @@ The cobalt light redesign is available at [the local sign-in page](http://127.0.
 | 2026-12-10 | Added an AI development submission summary. Seven numbered Codex parts document completed work across different phases. The separate ChatGPT result is pending and remains required for the submission. |
 | 2026-12-10 | Audited the final exam announcement, original guidelines PDF, official scope form and prepared draft, source, and deliverables. GitHub and Vercel sign-in returned HTTP 200. GitHub main is at `1622a63`. TypeScript and the PostgreSQL permission test passed. Updated the submission checklist with the outstanding scope confirmation, LMS evidence, live signup check, ChatGPT record, recording, and unpublished local changes. |
 | 2026-12-10 | Rechecked the light redesign before grouping the release commits. The production build, TypeScript check, and PostgreSQL permission test passed. |
+| 2026-12-10 | Pushed five focused commits to GitHub main through `1b39767`. Vercel reported a successful deployment for that commit, and the public sign-in page served the new cobalt stylesheet. Use the deployed app for the presentation. Fresh signup email delivery still needs verification. |
 
 ## Files to reopen
 
