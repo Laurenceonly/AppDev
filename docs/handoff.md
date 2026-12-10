@@ -16,6 +16,8 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Added separate profile-details and change-password sections. Password changes verify the current password with Supabase and require matching 8–72 character entries. TypeScript and the database permission test passed. A real password change and responsive layout have not been verified; review with a disposable account before deployment. |
+| 2026-12-11 | Centered the visible sign-out label within its reserved loading-label width and centered its form across the mobile account area. Browser review remains pending. |
 | 2026-12-11 | Centered the sign-out action in the sidebar account area. |
 | 2026-12-11 | Added search and department filters to staff directory, search and assignment filters to departments, and search and leave-type filters alongside status on both leave pages. Request selection and status links preserve filters; summary counts and subtle surface shadows were added. TypeScript, database permission test, and production build passed. Signed-in desktop and phone visual and interaction review is pending; changes are local. |
 | 2026-12-11 | Updated the live Supabase profiles_update policy using ALTER POLICY; the SQL editor reported success and pg_policies showed the HR-and-not-self conditions for both USING and WITH CHECK. Vercel marked commit 7d69a5b ready. The deployed directory showed the HR user's own assignment as read-only, and the Technology selector showed its titles and custom option; no assignment was saved. The policy was applied manually, not recorded in Supabase migration history. |

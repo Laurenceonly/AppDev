@@ -306,6 +306,7 @@ a { color: var(--brand); text-underline-offset: .18em; }
 
 .sidebar-account form { display: flex; justify-content: center; margin-block-start: var(--space-2); }
 .sidebar .button.quiet { padding-inline: var(--space-2); color: var(--navigation-text); }
+.sidebar-account .submit-label > span { text-align: center; }
 .identity { display: flex; align-items: center; gap: var(--space-3); min-inline-size: 0; }
 .identity-copy { min-inline-size: 0; overflow-wrap: anywhere; }
 .identity-copy > strong, .identity-copy > span { display: block; }
@@ -509,6 +510,9 @@ a { color: var(--brand); text-underline-offset: .18em; }
 .form-stack { display: grid; gap: var(--space-4); min-inline-size: 0; }
 .form-stack > .notice { margin: 0; }
 .form-sheet { max-inline-size: 45rem; padding: clamp(var(--space-5), 3.2vw, var(--space-8)); }
+.profile-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-6); }
+.profile-sections h2 { margin-block-end: var(--space-5); font-size: 1.125rem; }
+.profile-section-description { margin-block: calc(-1 * var(--space-3)) var(--space-5); color: var(--muted); font-size: .875rem; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 label, .field { display: grid; gap: var(--space-1); min-inline-size: 0; }
 label { font-size: .9375rem; font-weight: 650; }
@@ -654,7 +658,7 @@ textarea { resize: vertical; }
   .sidebar-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; padding: var(--space-3) 0 0; border-block-start: 1px solid var(--line); }
   .sidebar-account .identity { flex: 1 1 10rem; font-size: .875rem; }
   .sidebar-account .avatar { display: grid; }
-  .sidebar-account form { margin: 0; }
+  .sidebar-account form { flex: 0 0 100%; margin: 0; }
 }
 
 @media (max-width: 36rem) {
@@ -669,6 +673,7 @@ textarea { resize: vertical; }
   .row-title strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .row-arrow { display: none; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-sections { grid-template-columns: minmax(0, 1fr); }
   .overview-links { grid-template-columns: minmax(0, 1fr); }
   .summary { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stat { flex-direction: row; align-items: baseline; justify-content: space-between; padding: var(--space-3) var(--space-4); }

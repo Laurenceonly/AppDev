@@ -2,7 +2,7 @@
 
 import { Fragment, useActionState, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
-import { assignStaff, saveDepartment, saveProfile, signIn, signUp } from '@/app/actions';
+import { assignStaff, changePassword, saveDepartment, saveProfile, signIn, signUp } from '@/app/actions';
 import { Submit } from './submit';
 import { Notice } from './ui';
 import { jobTitlesForDepartment } from '@/lib/job-titles';
@@ -61,6 +61,18 @@ export function ProfileForm({ displayName }: { displayName: string }) {
       <label>Display name<input name="display_name" defaultValue={state?.fields.name ?? displayName} minLength={2} maxLength={80} required /></label>
     </Fragment>
     <div className="form-footer"><Submit label="Save profile" pendingLabel="Saving…" /></div>
+  </form>;
+}
+
+export function ChangePasswordForm() {
+  const [state, action] = useActionState(changePassword, null);
+  return <form action={action} className="form-stack">
+    {state && <Notice query={{ error: state.error }} />}
+    <label>Current password<input type="password" name="current_password" autoComplete="current-password" required /></label>
+    <label>New password<input type="password" name="new_password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
+    <label>Confirm new password<input type="password" name="confirm_password" autoComplete="new-password" minLength={8} maxLength={72} required /></label>
+    <p className="field-hint">Use 8 to 72 characters.</p>
+    <div className="form-footer"><Submit label="Change password" pendingLabel="Updating…" /></div>
   </form>;
 }
 

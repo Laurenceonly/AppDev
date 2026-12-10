@@ -154,6 +154,19 @@ export async function saveProfile(previous: FormFeedback<NameFields> | null, dat
   result(profilePath, 'ok', 'profile-updated');
 }
 
+export async function changePassword(previous: FormFeedback<Record<string, never>> | null, data: FormData) {
+  const { db, email } = await session();
+  const current = String(data.get('current_password') ?? '');
+  const next = String(data.get('new_password') ?? '');
+  const confirmation = String(data.get('confirm_password') ?? '');
+  if (!validLength(next, 8, 72) || next !== confirmation || !current || !email) return invalidForm(previous, {}, 'password-invalid');
+  const { error: signInError } = await db.auth.signInWithPassword({ email, password: current });
+  if (signInError) return invalidForm(previous, {}, 'password-current');
+  const { error } = await db.auth.updateUser({ password: next });
+  if (error) return invalidForm(previous, {}, 'password-save');
+  result(profilePath, 'ok', 'password-updated');
+}
+
 export async function assignStaff(previous: FormFeedback<AssignmentFields> | null, data: FormData) {
   const { db, profile } = await hrSession();
   const id = input(data, 'id');

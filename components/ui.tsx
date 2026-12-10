@@ -23,6 +23,9 @@ const errors: Record<string, string> = {
   'department-in-use': 'Reassign staff before deleting this department.',
   'invalid-name': 'Enter a display name between 2 and 80 characters.',
   assignment: 'Choose a department and enter a job title between 2 and 80 characters, or leave the title blank.',
+  'password-invalid': 'Enter a new password of 8 to 72 characters and make sure both entries match.',
+  'password-current': 'The current password could not be verified. Check it and try again.',
+  'password-save': 'The password could not be changed. Try again.',
 };
 
 const successes: Record<string, string> = {
@@ -31,6 +34,7 @@ const successes: Record<string, string> = {
   approved: 'Leave request approved.', declined: 'Leave request declined.',
   'department-added': 'Department added.', 'department-updated': 'Department renamed.', 'department-deleted': 'Department deleted.',
   'profile-updated': 'Profile updated.', 'assignment-updated': 'Staff assignment updated.',
+  'password-updated': 'Password updated.',
 };
 
 export type PageQuery = Promise<Record<string, string | string[] | undefined>>;
