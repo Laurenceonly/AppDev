@@ -158,8 +158,6 @@ Pending. The ChatGPT browser tab requires sign-in. Record the actual ChatGPT res
 
 StaffDesk gained a common visual system, mobile navigation, aligned leave rows, consistent form feedback, and native confirmations. Leave list queries now request only the fields shown. The build, TypeScript check, and embedded PostgreSQL permission test passed. Chromium checked 11 screens across five viewport sizes and exercised employee and HR workflows with synthetic records. The redesign is available in the local preview. The production application remains on its earlier release.
 
-The [mockup prompt](staffdesk-mockup-prompt.md) is a separate follow-up for generating visual references in ChatGPT.
-
 ## Part 8. Apply the light design and request panels
 
 ### Prompt

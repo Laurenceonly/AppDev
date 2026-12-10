@@ -6,7 +6,7 @@ The cobalt light redesign is available at [the local sign-in page](http://127.0.
 
 **December 10, 2026.** On the previously verified release `1622a63`, [StaffDesk on Vercel](https://staffdesk-one.vercel.app/) returned HTTP 200 for `/login`, redirected signed-out workspace requests to `/login`, and redirected `/auth/confirm` without a token to the confirmation error. Supabase’s Site URL points to the Vercel origin. Custom SMTP is deferred and fresh signup email delivery still needs verification.
 
-1. Core live checks passed with synthetic accounts: employee sign-in and sign-out, leave CRUD, employee isolation, HR approval, and the employee’s read-only approval view. Review the [presentation run sheet](presentation.md) and keep credentials out of the recording.
+1. Core live checks passed with synthetic accounts: employee sign-in and sign-out, leave CRUD, employee isolation, HR approval, and the employee’s read-only approval view.
 2. Record the walkthrough on the actual deployed site. Fresh signup email is still unverified and should be described as pending. Remove temporary HR access when the demo accounts are no longer needed.
 3. Run the Part 6 review in a signed-in ChatGPT session and record its actual response and evaluation in the [AI development record](ai-development.md).
 4. Verify the links and complete the remaining items in the [submission checklist](submission.md).
@@ -54,13 +54,20 @@ The cobalt light redesign is available at [the local sign-in page](http://127.0.
 | 2026-12-10 | Prepared a local UI revision for review. My leave and Leave review put the list and selection on a shared surface, distinguish the selected row, and group the schedule, reason, and actions. The production build, TypeScript check, PostgreSQL test, and 77 Chromium layout checks passed during this revision. A final local check verified the desktop selection and mobile detail route. |
 | 2026-12-10 | Updated the project scope Markdown with copy-ready official form answers, the Section X presentation order, and the evidence to demonstrate. |
 
+| 2026-12-10 | Reorganized the project scope Markdown to match the official form sections and clarified the system limits. Team details and instructor confirmation still need verification. |
+
+| 2026-12-10 | Prepared StaffDesk-specific answers to the final project guidelines, including the presentation order, system modules, stack, demonstration, and outstanding submission items. |
+
+| 2026-12-10 | Removed the presentation run sheet and its submission links at the user's request. The project scope and guidelines answers retain the required project information. |
+
+| 2026-12-10 | Removed the mockup prompt and presentation run sheet from the submission materials. Checked tracked files for common credential patterns before committing. |
+
 ## Files to reopen
 
 - [README and setup instructions](../README.md)
 - [Final examination instructions](it415-final-examination.md)
 - [Revised project scope](project-scope.md)
 - [AI development record](ai-development.md)
-- [Presentation run sheet](presentation.md)
 - Local PDF outputs under `output/pdf/` include `IT415-Final-Project-Checklist.pdf` and `StaffDesk-Official-Scope-Draft.pdf`.
 
 When updating this log, add the date, the verified result, and the next action. Keep passwords, authentication codes, and environment values out of the log.

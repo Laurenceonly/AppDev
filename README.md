@@ -58,4 +58,3 @@ Import the GitHub repository into Vercel as a Next.js project. Set both Supabase
 - [Final examination instructions](docs/it415-final-examination.md)
 - [Revised project scope draft](docs/project-scope.md)
 - [AI-assisted development record](docs/ai-development.md)
-- [Presentation run sheet](docs/presentation.md)

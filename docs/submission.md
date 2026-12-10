@@ -10,7 +10,7 @@ StaffDesk is a browser-based staff records and leave management system for small
 | Project documentation | [README and local setup](../README.md) cover the problem, employee and HR users, modules, table relationships, setup, and environment variables. |
 | AI-assisted development documentation | The [record](ai-development.md) contains seven completed Codex phases. Section V requires the actual prompt, purpose, AI tool, evaluation, and changes made for each record. The separate ChatGPT result is still pending. |
 | Official project scope | The [scope draft](project-scope.md) covers the revised title, description, five modules, and stack. The PDF draft needs the team to confirm the roster and complete the section, submission date, printed name, signature, and declaration date. Instructor confirmation and LMS submission are unverified. |
-| Pre-recorded presentation | The [run sheet](presentation.md) follows the required order. Record the actual deployed app and add the video link. No recording or LMS receipt was available for this audit. |
+| Pre-recorded presentation | Record the actual deployed app and include the video link. |
 
 ## Presentation and submission checks
 
