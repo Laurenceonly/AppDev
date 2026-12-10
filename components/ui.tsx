@@ -75,8 +75,8 @@ export function LeaveFilters({ path, current, includeAll = false, filters = {} }
   ))}</nav>;
 }
 
-export function RecordSummary({ children, action }: { children: ReactNode; action: string }) {
-  return <summary>{children}<span className="expand-label">{action}<ChevronDown size={16} aria-hidden="true" /></span></summary>;
+export function RecordSummary({ children, action, mobileAction }: { children: ReactNode; action: string; mobileAction?: string }) {
+  return <summary>{children}<span className="expand-label">{mobileAction ? <><span className="expand-label-full">{action}</span><span className="expand-label-mobile">{mobileAction}</span></> : action}<ChevronDown size={16} aria-hidden="true" /></span></summary>;
 }
 
 export function LeaveList({ entries, names, selection }: {

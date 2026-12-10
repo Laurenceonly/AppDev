@@ -402,7 +402,6 @@ a { color: var(--brand); text-underline-offset: .18em; }
 .record-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin-block: 0 var(--space-4); }
 .record-filters label { flex: 1 1 12rem; max-inline-size: 22rem; color: var(--muted); font-size: .8125rem; }
 .record-filters .button { flex: none; }
-.filter-clear { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--space-2); font-size: .875rem; }
 .results-count { margin-block: 0 var(--space-3); color: var(--muted); font-size: .8125rem; }
 
 .empty { display: grid; align-items: start; gap: var(--space-2); padding: var(--space-6) var(--space-5); }
@@ -591,6 +590,7 @@ textarea { resize: vertical; }
 .record summary:focus-visible { outline-offset: -2px; }
 .record[open] summary { background: var(--surface-hover); }
 .expand-label { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand); font-size: .875rem; font-weight: 650; }
+.expand-label-mobile { display: none; }
 .expand-label svg { margin-inline-end: var(--space-1); transition: transform 150ms var(--ease-out); }
 .record[open] summary .expand-label svg { transform: rotate(180deg); }
 .record-form { padding: var(--space-4) var(--space-5); }
@@ -709,6 +709,8 @@ textarea { resize: vertical; }
   .stat + .stat { border-inline-start: 0; border-block-start: 1px solid var(--line); }
   .stat dd { font-size: 1.25rem; }
   .expand-label { flex: 0 1 auto; text-align: end; }
+  .expand-label-full { display: none; }
+  .expand-label-mobile { display: inline; }
   .details { column-gap: var(--space-3); }
 }
 

@@ -27,7 +27,7 @@ export default async function Directory({ searchParams }: { searchParams: PageQu
       <div key={person.id} className="record own-assignment"><span className="identity-copy"><strong>{person.display_name}</strong><span>{person.job_title ?? 'HR administrator'} · {names.get(person.department_id) ?? 'Unassigned'}</span></span><span className="own-assignment-label">Your profile</span></div>
       ) : (
       <details key={person.id} className="record">
-        <RecordSummary action="Edit assignment"><span className="identity-copy">
+        <RecordSummary action="Edit assignment" mobileAction="Edit"><span className="identity-copy">
           <strong>{person.display_name}</strong><span>{person.job_title ?? (person.role === 'hr' ? 'HR administrator' : 'Employee')} · {names.get(person.department_id) ?? 'Unassigned'}</span>
         </span></RecordSummary>
         <AssignmentForm person={{ id: person.id, department_id: person.department_id, job_title: person.job_title }} departments={departments.data} />
