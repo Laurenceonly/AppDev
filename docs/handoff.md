@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Aligned desktop sidebar branding with the navigation container to match the mobile drawer. Desktop visual review pending. |
 | 2026-12-11 | Removed the Clear link from filter forms. Filters can be reset by emptying search and choosing the All option, then applying. |
 | 2026-12-11 | Shortened the staff assignment action to “Edit” on small screens; desktop retains “Edit assignment”. Phone visual review pending. |
 | 2026-12-11 | Removed the logo and name from the mobile header while retaining the menu button and drawer branding; phone visual review pending. |
