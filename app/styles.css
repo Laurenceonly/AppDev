@@ -235,21 +235,23 @@ a { color: var(--brand); text-underline-offset: .18em; }
 }
 
 .workspace {
-  --ink: #20211f;
-  --muted: #686a6d;
-  --brand: #76543b;
-  --brand-strong: #5c402c;
-  --brand-soft: #f2e9e0;
-  --navigation: #f3f4f5;
-  --navigation-text: #51545a;
-  --navigation-rule: #e2e3e4;
+  --ink: #1c1c1c;
+  --muted: #606060;
+  --brand: #5c4b39;
+  --brand-strong: #44382c;
+  --brand-soft: #f2e8db;
+  --navigation: #f7f5f2;
+  --navigation-text: #514c47;
+  --navigation-rule: #e7e1da;
   --navigation-active: #fff;
-  --navigation-focus: #76543b;
+  --navigation-focus: #5c4b39;
   --surface: #fff;
-  --surface-hover: #f8f8f8;
-  --line: #e7e7e7;
-  --input-line: #b5b6b7;
-  --focus: #76543b;
+  --surface-hover: #faf8f5;
+  --line: #e9e5e0;
+  --input-line: #d4d4d4;
+  --focus: #5c4b39;
+  --warning: #79572e;
+  --warning-bg: #f5eadb;
   background: #fff;
   color: var(--ink);
   min-block-size: 100svh;

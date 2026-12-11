@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Matched workspace primary buttons, focus and accents to the login's brown palette, with warm neutral navigation and surfaces. Primary button, navigation text and pending status color pairs pass 4.5:1 contrast; visual review pending. |
 | 2026-12-11 | Aligned desktop sidebar branding with the navigation container to match the mobile drawer. Desktop visual review pending. |
 | 2026-12-11 | Removed the Clear link from filter forms. Filters can be reset by emptying search and choosing the All option, then applying. |
 | 2026-12-11 | Shortened the staff assignment action to “Edit” on small screens; desktop retains “Edit assignment”. Phone visual review pending. |
