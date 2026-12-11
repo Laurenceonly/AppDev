@@ -16,6 +16,7 @@ The current local sign-in preview is at [StaffDesk login](http://127.0.0.1:3000/
 
 | Date | Result |
 | --- | --- |
+| 2026-12-11 | Removed the underlined My leave back links from employee new-request and request-detail screens; the main navigation remains available. |
 | 2026-12-11 | Matched workspace inputs and selects to the login's pill shape and 48px height; multiline fields have softly rounded corners. Visual review pending. |
 | 2026-12-11 | Matched workspace primary buttons, focus and accents to the login's brown palette, with warm neutral navigation and surfaces. Primary button, navigation text and pending status color pairs pass 4.5:1 contrast; visual review pending. |
 | 2026-12-11 | Aligned desktop sidebar branding with the navigation container to match the mobile drawer. Desktop visual review pending. |

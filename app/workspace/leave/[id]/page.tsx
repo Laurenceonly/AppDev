@@ -20,7 +20,7 @@ export default async function LeaveDetail({ params, searchParams }: { params: Pr
     : await db.from('profiles').select('display_name').eq('id', entry.employee_id).single();
   if (personError) throw new Error('Requester could not be loaded');
   return <>
-    <Link className="back-link" href={own ? '/workspace/leave' : '/workspace/review'}>{own ? 'My leave' : 'Leave review'}</Link>
+    {!own && <Link className="back-link" href="/workspace/review">Leave review</Link>}
     <PageHeading title={`${entry.leave_type} leave`} description={`Requested by ${person.display_name} on ${dateLabel(entry.created_at)}.`} />
     <Notice query={await searchParams} />
     <LeaveDetails entry={entry} requester={person.display_name} own={own} canReview={!own && profile.role === 'hr'} />
