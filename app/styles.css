@@ -548,6 +548,8 @@ input:not([type="hidden"]), select, textarea {
 }
 
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.workspace input:not([type="hidden"]), .workspace select { min-block-size: 48px; border-radius: 999px; padding-inline: var(--space-4); }
+.workspace textarea { border-radius: 1rem; padding: var(--space-3) var(--space-4); }
 select {
   appearance: none;
   padding-inline-end: 2.75rem;
@@ -555,6 +557,7 @@ select {
   background-repeat: no-repeat;
   background-position: right 1rem center;
 }
+.workspace select { padding-inline-end: 2.75rem; }
 input[aria-invalid="true"] { border-color: var(--danger); }
 textarea { resize: vertical; }
 .field-hint { color: var(--muted); font-size: .875rem; font-weight: 400; }
